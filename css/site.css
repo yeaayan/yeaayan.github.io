@@ -596,3 +596,47 @@ section { scroll-margin-top: 96px; }
 .sound-btn.muted { opacity: .7; }
 .sound-btn:hover { transform: none; }
 @media (max-width: 420px) { .sound-btn { display: grid; width: 40px; height: 40px; } }
+
+/* game: coin wallet and garage */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.game-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.game-garage-btn { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 8px 0 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .16); color: #fff; font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; position: relative; z-index: 2; }
+.game-garage-btn:hover { background: rgba(255, 255, 255, .26); }
+.coin-count { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 7px; border-radius: 999px; background: rgba(7, 26, 85, .55); font-variant-numeric: tabular-nums; }
+.coin-ico { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, #FFF1B0 0 22%, #FFD34D 24% 62%, #D99A12 66%); box-shadow: 0 0 0 1px rgba(120, 70, 0, .35); flex: none; }
+.game-hud { display: flex; gap: 14px; align-items: center; white-space: nowrap; }
+.hud-coins { display: inline-flex; align-items: center; gap: 5px; }
+.garage { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; cursor: default; color: #fff;
+  background: rgba(7, 22, 72, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.garage[hidden] { display: none; }
+.garage-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.garage-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .1); }
+.garage-tabs button { border: 0; background: none; color: rgba(255, 255, 255, .75); font: inherit; font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.garage-tabs button[aria-selected="true"] { background: #fff; color: #0E2A8A; }
+.garage-wallet { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: rgba(255, 255, 255, .85); margin-left: auto; font-variant-numeric: tabular-nums; }
+.garage-wallet b { color: #fff; }
+.garage-done { border: 0; border-radius: 999px; padding: 8px 14px; background: #fff; color: #0E2A8A; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.garage-list { flex: 1; min-height: 0; overflow-y: auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; align-content: start; overscroll-behavior: contain; }
+.g-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .08); }
+.g-item.on { background: rgba(61, 104, 255, .28); border-color: rgba(191, 208, 255, .45); }
+.g-pv { width: 80px; height: auto; border-radius: 8px; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.g-txt h3 { font-size: 15px; line-height: 1.2; }
+.g-txt p { margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: rgba(255, 255, 255, .7); }
+.g-btn { display: inline-flex; align-items: center; gap: 5px; border: 0; border-radius: 999px; padding: 7px 13px; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; background: rgba(255, 255, 255, .16); color: #fff; font-variant-numeric: tabular-nums; }
+.g-btn.buy { background: #FFD34D; color: #3A2600; }
+.g-btn:disabled { background: none; color: #BFD0FF; cursor: default; padding-inline: 4px; }
+.g-btn.nope { background: rgba(255, 255, 255, .16); color: #fff; animation: g-nope .35s; }
+@keyframes g-nope { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@media (max-width: 599px) {
+  .game-top p { display: none; }
+  .game-garage-btn { padding-left: 14px; }
+  .garage-head { flex-wrap: wrap; gap: 10px; }
+  .garage-wallet { margin-left: 0; order: 3; width: 100%; }
+  .garage-done { margin-left: auto; }
+  .garage-list { grid-template-columns: 1fr; }
+  .g-item { grid-template-columns: auto 1fr; }
+  .g-btn { grid-column: 1 / -1; justify-content: center; padding: 9px; }
+  .g-btn:disabled { padding: 4px; }
+  .game-hud { gap: 10px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .g-btn.nope { animation: none; } }

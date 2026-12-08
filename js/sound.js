@@ -58,6 +58,10 @@
     coin() { tone(988, 0, 0.06, 'square', 0.02); tone(1319, 0, 0.14, 'square', 0.02, 0.055); },
     level() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0, 0.12, 'triangle', 0.035, i * 0.07)); },
     crash() { noise(0.28, 500, 0.7, 0.14, 'lowpass'); tone(190, 55, 0.3, 'sine', 0.08); buzz(35); },
+    // garage: a bright two-coin chime for a purchase, a soft low blip when short of coins
+    buy() { [1047, 1319, 1568].forEach((f, i) => tone(f, 0, 0.12, 'square', 0.018, i * 0.06)); buzz(12); },
+    nope() { tone(220, 160, 0.14, 'triangle', 0.04); buzz(20); },
+    shield() { noise(0.12, 1800, 0.8, 0.07); tone(700, 1200, 0.16, 'sine', 0.04); buzz(15); },
     start() { tone(523, 0, 0.08, 'triangle', 0.03); tone(784, 0, 0.12, 'triangle', 0.03, 0.07); },
     toggle() {
       on = !on;
