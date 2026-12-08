@@ -1,357 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ayan Sarkar · Web Developer</title>
-<meta name="description" content="Ayan Sarkar builds websites and apps for people and businesses. Founder of Uniqou.">
-<meta name="theme-color" content="#0c0c0e">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111'/><text x='50' y='70' font-size='58' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>A</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayan Sarkar — websites and apps, built in Siliguri</title>
+<meta name="description" content="Web developer in Siliguri and founder of Uniqou. Websites for schools, clinics, hotels and local businesses, plus apps of my own.">
+<meta name="theme-color" content="#123199">
+<meta property="og:title" content="Ayan Sarkar — websites and apps, built in Siliguri">
+<meta property="og:description" content="Web developer in Siliguri and founder of Uniqou. Websites for schools, clinics, hotels and local businesses, plus apps of my own.">
+<meta property="og:image" content="img/uniqou.webp">
+<link rel="icon" href="img/ayan.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--r:14px}
-:root,[data-theme=dark]{--bg:#0c0c0e;--surf:#151518;--surf2:#1e1e23;--hover:#2a2a31;--chip:#1b1b20;--bd:#2a2a30;--bd2:#55555f;--tx:#ededf0;--mute:#8d8d98;--soft:#c9c9d0;--ul:#5b5b66;--navbg:#16161ae6;--pbg:#fff;--pfg:#0c0c0e;--pbgh:#e4e4e8;--rip:#ffffffaa;--sh:0 30px 80px #000c;color-scheme:dark}
-[data-theme=light]{--bg:#f7f6f3;--surf:#fff;--surf2:#efeee9;--hover:#e6e4dd;--chip:#f3f2ee;--bd:#dedbd2;--bd2:#b4b1a6;--tx:#14141a;--mute:#6b6b75;--soft:#44444d;--ul:#a5a29a;--navbg:#ffffffe6;--pbg:#14141a;--pfg:#fff;--pbgh:#2a2a33;--rip:#14141a66;--sh:0 30px 80px #0003;color-scheme:light}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{font-family:Geist,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:17px;min-height:100dvh;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--tx);outline-offset:3px;border-radius:6px}
-svg.i{width:1.1em;height:1.1em;fill:currentColor;flex:none}
-b,strong{font-weight:600}
-
-/* top nav */
-.navwrap{position:sticky;top:0;z-index:50;padding:calc(env(safe-area-inset-top) + 16px) 14px 0;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none}
-nav.pill{pointer-events:auto;display:flex;gap:2px;padding:5px;background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:99px;max-width:calc(100% - 52px);min-width:0;overflow-x:auto;scrollbar-width:none}
-nav.pill::-webkit-scrollbar{display:none}
-nav.pill button{background:none;border:0;padding:8px 16px;border-radius:99px;color:var(--mute);font-size:.95rem;white-space:nowrap;transition:color .2s,background .2s}
-nav.pill button:hover{color:var(--tx)}
-nav.pill button.on{background:var(--hover);color:var(--tx)}
-
-/* page */
-main{max-width:640px;margin:0 auto;padding:44px 22px 90px}
-.rv{opacity:0;transform:translateY(10px);animation:rv .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*90ms + 120ms)}
-@keyframes rv{to{opacity:1;transform:none}}
-h1{font-size:clamp(1.9rem,6.4vw,2.6rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:26px}
-main p{margin-bottom:20px}
-a.l,button.l{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--tx);text-decoration:underline;text-decoration-color:var(--ul);text-underline-offset:4px;text-decoration-thickness:1.5px;transition:text-decoration-color .2s}
-a.l:hover,button.l:hover{text-decoration-color:var(--tx)}
-.sub{color:var(--mute);font-size:.95rem}
-.social{display:flex;gap:10px;margin:28px 0 8px}
-.social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--bd);border-radius:50%;background:var(--surf);font-size:1.1rem;color:var(--mute);transition:color .2s,border-color .2s,transform .2s}
-.social a:hover{color:var(--tx);border-color:var(--bd2);transform:translateY(-3px)}
-.loc{margin:34px 0 4px;font-weight:600}
-h2.sec{font-size:1rem;font-weight:600;margin:46px 0 4px}
-.rows a,.rows div.r{display:block;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--bd);transition:padding .25s}
-.rows a:hover{padding-left:8px}
-.rows .t{display:flex;justify-content:space-between;gap:12px;font-weight:600}
-.rows .t em{font-style:normal;font-weight:500;font-size:.78rem;color:var(--mute);border:1px solid var(--bd);border-radius:99px;padding:1px 10px;align-self:center;white-space:nowrap}
-.rows .d{color:var(--mute);font-size:.95rem;margin-top:2px}
-
-/* windows */
-.win{position:fixed;z-index:100;width:min(520px,92vw);max-height:76vh;background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);display:flex;flex-direction:column;animation:wpop .25s cubic-bezier(.2,.9,.3,1)}
-.win.closing{animation:wout .16s ease forwards}
-@keyframes wpop{from{opacity:0;transform:translateY(14px) scale(.96)}}
-@keyframes wout{to{opacity:0;transform:scale(.96)}}
-.bar{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--bd);cursor:grab;user-select:none;touch-action:none;position:relative}
-.bar:active{cursor:grabbing}
-.bar b{flex:1;font-size:.95rem;font-weight:600}
-.x{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--surf2);color:var(--mute);display:grid;place-items:center;font-size:1.1rem;line-height:1;transition:background .2s,color .2s}
-.x:hover{background:var(--hover);color:var(--tx)}
-.body{padding:20px 20px 24px;overflow:auto;overscroll-behavior:contain;font-size:.98rem}
-.body h3{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px;font-weight:600}
-.body p{margin-bottom:12px;color:var(--soft)}
-.item{padding:14px 0;border-top:1px solid var(--bd)}
-.item:first-of-type{border-top:0;padding-top:6px}
-.item .t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
-.item .t small{font-weight:400;color:var(--mute);font-size:.85rem}
-.item p{margin:4px 0 0;font-size:.95rem}
-.grp{margin-top:16px;color:var(--mute);font-size:.82rem;font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.chip{border:1px solid var(--bd);border-radius:99px;padding:3px 13px;font-size:.88rem;background:var(--chip);transition:background .2s,border-color .2s}
-.chip:hover{background:var(--hover);border-color:var(--bd2)}
-.btn{display:inline-flex;align-items:center;gap:8px;margin:10px 8px 0 0;padding:10px 18px;border-radius:99px;border:1px solid var(--bd);background:var(--surf2);color:var(--tx);text-decoration:none;font-weight:500;font-size:.93rem;transition:transform .2s,background .2s}
-.btn:hover{background:var(--hover);transform:translateY(-2px)}
-.btn.p{background:var(--pbg);color:var(--pfg);border-color:var(--pbg);font-weight:600}
-.btn.p:hover{background:var(--pbgh)}
-.scrim{display:none}
-
-.ripple{position:fixed;width:10px;height:10px;border:1.5px solid var(--rip);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:rip .7s ease-out forwards;z-index:400}
-@keyframes rip{to{width:96px;height:96px;opacity:0}}
-.avail{display:inline-flex;align-items:center;gap:9px;margin:34px 0 0;padding:7px 15px;border:1px solid var(--bd);border-radius:99px;background:var(--surf);font-size:.92rem;color:var(--mute)}
-.avail i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:pl 2s infinite}
-@keyframes pl{50%{box-shadow:0 0 0 6px #3ddc8430}}
-.item.acc{cursor:pointer}
-.item.acc .pm{display:inline-block;margin-left:8px;color:var(--tx);font-size:1.05rem;transition:transform .3s}
-.item.acc.open .pm{transform:rotate(45deg)}
-.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
-.more>div{overflow:hidden}
-.item.open .more{grid-template-rows:1fr}
-.more ul{padding:8px 0 2px 18px;font-size:.93rem;color:var(--soft)}
-.more li{margin:3px 0}
-.chat{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.b{max-width:86%;padding:10px 15px;border-radius:18px;background:var(--surf2);font-size:.95rem;line-height:1.5;animation:bin .35s ease}
-.b.me{align-self:flex-end;background:var(--pbg);color:var(--pfg)}
-@keyframes bin{from{opacity:0;transform:translateY(8px)}}
-.dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mute);animation:bnc 1s infinite}
-.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
-@keyframes bnc{50%{transform:translateY(-4px);opacity:.5}}
-.qs{display:grid;gap:7px;margin-top:16px}
-.q{text-align:left;background:none;border:1px solid var(--bd);border-radius:12px;padding:11px 15px;color:var(--mute);font-size:.93rem;transition:color .2s,border-color .2s,transform .2s}
-.q:hover:not(:disabled){color:var(--tx);border-color:var(--bd2);transform:translateX(4px)}
-.q:disabled{opacity:.35;cursor:default}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translate(-50%,16px);opacity:0;background:var(--pbg);color:var(--pfg);padding:10px 20px;border-radius:99px;font-weight:500;font-size:.92rem;transition:opacity .3s,transform .3s;z-index:500;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.th{pointer-events:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;color:var(--mute);transition:color .2s,transform .3s}
-.th:hover{color:var(--tx);transform:rotate(20deg)}
-.th svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav.pill.fade{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
-.hd{display:flex;align-items:center;gap:16px;margin-bottom:26px}
-.hd h1{margin:0;font-size:clamp(1.5rem,5.4vw,2.1rem)}
-.av{width:60px;height:60px;border-radius:50%;object-fit:cover;border:1px solid var(--bd);flex:none}
-.ex .xr{display:flex;align-items:center;gap:14px;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--bd);background:none;color:var(--tx);text-align:left;font-size:1rem;transition:padding .25s}
-.ex .xr:hover{padding-left:8px}
-.xr .ic{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--bd);border-radius:10px;background:var(--surf);box-shadow:0 2px 0 var(--bd);flex:none}
-.xr .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.xr .lb{flex:1}.xr .ar{color:var(--mute)}
-.rh{margin:20px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--bd);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}.cta .btn,.cta .avail{margin:0}
-.rh+.item{border-top:0;padding-top:6px}
-.rl{padding-left:18px;margin-top:4px;font-size:.92rem;color:var(--soft)}.rl li{margin:3px 0}
-.win.dragging{transition:none!important}
-@media (max-width:700px){
-.win:not(.dragging){transition:transform .25s ease}
-.av{width:52px;height:52px}
-body{font-size:16.5px}
-.navwrap{padding-left:12px;padding-right:12px}
-main{padding:36px 20px 70px}
-.scrim{display:block;position:fixed;inset:0;background:#000b;z-index:90;animation:fade .25s}
-@keyframes fade{from{opacity:0}}
-.win{left:0!important;right:0;top:auto!important;bottom:0;width:100%;max-height:86dvh;border-radius:22px 22px 0 0;border-bottom:0;animation:sheet .35s cubic-bezier(.2,.9,.3,1);padding-bottom:env(safe-area-inset-bottom)}
-.win.closing{animation:sheetout .22s ease forwards}
-@keyframes sheet{from{transform:translateY(100%)}}
-@keyframes sheetout{to{transform:translateY(100%)}}
-.bar{cursor:grab;padding-top:20px}
-.bar::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;border-radius:4px;background:var(--bd2);transform:translateX(-50%)}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 </head>
 <body>
-<div class="navwrap"><nav class="pill" id="nav" aria-label="Sections"></nav><button class="th" id="th" aria-label="Switch dark or light mode"></button></div>
-
-<main>
-  <div class="hd rv" style="--d:0"><img class="av" src="data:image/jpeg;base64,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" alt="Ayan Sarkar" width="60" height="60"><h1>hey, i'm ayan sarkar.</h1></div>
-  <p class="rv" style="--d:1">i'm a <b>web developer</b> from siliguri, west bengal. i build <b>websites and web apps</b> for people, shops and businesses: online stores, portfolios, business sites, course platforms and custom apps.</p>
-  <p class="rv" style="--d:2">i designed, built and launched <a class="l" href="https://uniqou.in" target="_blank" rel="noopener">uniqou</a>, a platform where students find <b>project teammates, co-founders and hackathon partners</b>. i built it on my own, from the first idea to a live product.</p>
-  <p class="rv" style="--d:3">i'm open to <b>client projects of all kinds</b>, and i'm moving further into <b>mobile apps</b>. i left engineering college to build full-time. i also draw as a <b>hobby, just for fun</b>, and my art account has <b>8k+ followers</b> on instagram, so i know how to grow an audience.</p>
-  <p class="rv" style="--d:4">tech moves fast and AI changes what's possible every month. i keep learning the new tools and skills so my clients get better work, faster.</p>
-  <p class="rv" style="--d:4.5">when i'm not building, i'm usually on a bike somewhere: long rides, camping, trying local food and soaking up new cultures.</p>
-  <p class="rv" style="--d:5">see what <button class="l" data-open="services">i can build for you</button>, what <button class="l" data-open="skills">i work with</button>, or <button class="l" data-open="contact">get in touch</button>. you can also <a class="l" href="#" data-pdf download="Ayan_Sarkar_Resume.pdf">download my resume</a>.</p>
-
-  <div class="rv" style="--d:5.5"><h2 class="sec">Explore</h2><div class="ex"><button class="xr" data-open="ask"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="lb">Ask about me</span><span class="ar">→</span></button><button class="xr" data-open="work"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM9 7V5h6v2"/></svg></span><span class="lb">Work</span><span class="ar">→</span></button><button class="xr" data-open="services"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span class="lb">Services</span><span class="ar">→</span></button><button class="xr" data-open="skills"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg></span><span class="lb">Skills</span><span class="ar">→</span></button><button class="xr" data-open="timeline"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg></span><span class="lb">Timeline</span><span class="ar">→</span></button><button class="xr" data-open="contact"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></span><span class="lb">Contact</span><span class="ar">→</span></button><button class="xr" data-open="resume"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="lb">Resume</span><span class="ar">→</span></button></div></div>
-
-  <div class="rv cta" style="--d:5.5"><button class="btn p" data-open="contact">Contact</button><span class="avail"><i></i>Available for new projects</span></div>
-
-  <div class="social rv" style="--d:6" id="social"></div>
-
-  <div class="rv" style="--d:7">
-    <p class="loc">siliguri</p>
-    <p class="sub" id="clock">&nbsp;</p>
-  </div>
-
-  <div class="rv" style="--d:8">
-    <h2 class="sec">Selected work</h2>
-    <div class="rows">
-      <a href="https://uniqou.in" target="_blank" rel="noopener"><div class="t">Uniqou <em>Live</em></div><div class="d">Helps students find teammates, co-founders and hackathon partners.</div></a>
-      <div class="r"><div class="t">Client projects <em>Ongoing</em></div><div class="d">Websites and web apps for clients, including a course-selling site.</div></div>
-      <div class="r"><div class="t">AI film agency <em>Partnership</em></div><div class="d">AI-generated film and video for clients.</div></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" data-top data-dark-hero>
+  <div class="bar-in glass">
+    <a class="mark" href="index.html" aria-label="Ayan Sarkar, home"><img src="img/ayan.webp" width="42" height="42" alt="">Ayan Sarkar</a>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html" aria-current="page"><span class="nl">Home</span><span class="ns">The card hand</span></a>
+      <a href="work.html"><span class="nl">Work</span><span class="ns">7 projects</span></a>
+      <a href="services.html"><span class="nl">Services</span><span class="ns">From ₹15,000</span></a>
+      <a href="resume.html"><span class="nl">Resume</span><span class="ns">With PDF</span></a>
+      <div class="nav-foot">
+        <a class="nav-cta" href="contact.html"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>Let’s connect</a>
+        <button class="nav-play" type="button" data-play><svg class="ico" viewBox="0 0 640 512" aria-hidden="true"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"/></svg>Play a game</button>
+      </div>
+    </nav>
+    <div class="top-actions">
+      <button class="play-btn" type="button" data-play aria-label="Play Night drive, a small game" title="Play a game"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"/></svg></button>
+      <a class="btn btn-white btn-sm cta-top" href="contact.html"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>Let’s connect</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Menu</span></button>
     </div>
   </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="stage" data-hand tabindex="0" role="group" aria-label="Project cards. Use the left and right arrow keys to flip through them, and Enter to open the chosen one."></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="status glass"><span class="dot" aria-hidden="true"></span><span data-availability>Taking new projects</span></p>
+        <h1 id="hero-title">I’m Ayan. I build websites and apps.</h1>
+        <p class="lede">Web developer in Siliguri and founder of Uniqou. Every card in this hand is something I designed and built myself.</p>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="contact.html"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>Let’s connect</a>
+          <a class="btn btn-glass glass" href="work.html">See my work</a>
+        </div>
+      </div>
+    </div>
+    <div class="caption glass" data-hand-caption>
+      <p class="note hero-note" aria-hidden="true">pick a card
+        <svg viewBox="0 0 120 70" width="96" height="56"><path d="M6 10c30-6 66 2 84 28 5 8 8 16 9 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M90 52l9 12 7-14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </p>
+      <button class="cap-step" data-cap-prev aria-label="Previous card"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="cap-text" aria-live="polite">
+        <span class="cap-num" data-cap-num>01 / 08</span>
+        <strong data-cap-name>Uniqou</strong>
+        <span class="cap-kind" data-cap-kind>Live product</span>
+      </div>
+      <button class="cap-step" data-cap-next aria-label="Next card"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="btn btn-white btn-sm cap-go" data-cap-go href="work.html#work-uniqou">Open Uniqou</a>
+    </div>
+  </section>
+
+  <section class="intro-sec" aria-label="About me">
+    <div class="wrap intro-grid">
+      <img class="portrait" src="img/ayan@2x.webp" width="480" height="480" alt="Ayan Sarkar">
+      <p class="big">I left engineering college to build full-time. I made <em>Uniqou</em>, which 200+ students use to find teammates, and <em>PoseClick</em>, a pose camera for Android. Now I build websites for businesses.</p>
+    </div>
+  </section>
+
+  <section class="explore" aria-label="Explore">
+    <div class="wrap tiles">
+      <a class="tile" href="work.html">
+        <h2>Work</h2>
+        <p>Two products I run and five concept sites, with real booking flows.</p>
+        <span class="go">See all seven <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <img class="tile-art" src="img/mehrsar-palace.webp" width="1280" height="720" alt="" loading="lazy">
+      </a>
+      <a class="tile tile-blue" href="services.html">
+        <h2>Services</h2>
+        <p class="price-big"><small>Websites from</small>₹15,000</p>
+        <p>Booking systems, Google listing, local SEO, and Facebook and Instagram ads.</p>
+        <span class="go">See what’s included <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="tile" href="resume.html">
+        <h2>Resume</h2>
+        <p>Experience, education and skills, with a PDF you can download.</p>
+        <span class="go">Read my resume <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <img class="tile-art" src="img/uniqou.webp" width="1280" height="720" alt="" loading="lazy">
+      </a>
+    </div>
+  </section>
+
+  <section class="connect" aria-labelledby="connect-title">
+    <div class="wrap connect-in">
+      <div>
+        <h2 id="connect-title">Let’s build something together.</h2>
+        <p>Tell me about your business or your idea. Email is the best way to reach me, and I reply within a day.</p>
+      </div>
+      <div class="connect-actions">
+        <a class="btn btn-white" data-email data-subject="Project enquiry" href="mailto:ayansarkarr6@gmail.com"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>Email me</a>
+        <span data-link-box><a class="btn btn-glass glass" data-wa href="#" style="width:100%"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>WhatsApp</a></span>
+        <p class="mail-line">ayansarkarr6@gmail.com</p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<script>
-
-// resume PDF is embedded in the page, so it works even if the file is missing
-const PDF_B64="JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTEwNTE5MDUyMiswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTEwNTE5MDUyMiswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXChhbm9ueW1vdXNcKSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9Db3VudCAyIC9LaWRzIFsgNCAwIFIgNSAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjIyNgo+PgpzdHJlYW0KR2F1SEw+P0JRSyY6V2VEYlkqI0llb2lWP2hSak8uaj9RKClaLiNTSm9PM201cCw6QCVaRmJedV5WOFUuQUdIOiU2cVJQJGJILyc0W3I5IUs7KlowIiM2JEROTTJuSippXFs7TlYhM2hpP0ZyX1YyZnBmPHBpbUA3OkNiODg/bFkxLylXRnU5Z1tBUG1EUlZcMHIhWzw2V29qVUgxVDg1I0JVVjdVOD4taDNOZ3RYPmlLP2QkMGA/UmVrOzwuLFZWYUovXlordTJfN2VdW2kydElKX2pxbkFoNVQ3bU5hJW9LXUJhdDc/MWpeK1ZnNEg0LUMuKEJrUzprb005PD8qbE9fM0dDKSxvb1Y1JTlAblM3U25qViVVQ2NuY1swZV5KPGU/Imw9bS5lWk5jRy00Uy8jNixQLypeMDo0U2hjRzgsRicmQCxYUXQ8WiZpa2JLb2RyR1NoMmkhakRRVjFGMTclJz5gK1JsRFtUXmNOKnRIL0ZRJCxibl9hTSVFRFNlcCpzaGZbJkI0bic0OldfLC9oUlg7cnFOY3NLQCdcdVdGWV9lJWFVWGVacSIqbj8raUZgSVNXU0xfNzJXSE5DV2FrVHVsLW5dOyNmW1tQW0BlZElQcD5qJkxbXEovW0Q5aFIqRU1uWHRhaTpiYGlPOzJNI01KS19VLy1vKTBtQU5WO1hbISwmXEhLMVFXOzdUcDxEJzRAal8rOFg1MV9LW2o6MEVFUElxUFgwTi44PzxBLzQzXENYWlBhWmEjI2JecnI3WFMuIUhMYHFTVjFIZGg6PmZCVVg2bjNHZDdXZUYqWEpBN2NxMURVNSxtPiM9K0FySkRaSEMqY2o+aFYoVlgpdDVHQU4ncSFLXGQkKmEza25dY1w1Wj1LXmZaKE1GZ0I7XEhPaCMrYSIwMj1KWllaWHE/JWxvYi5Bb2pTZTJeZV8vKCFqLShCajQ4bChyPl5tSCgqO0ROPCRlSWVUZjMyUmI3K0pVcSpXbVpHT1J1WmBxaCpqNktjXD88QDQqJFNpPCwvaTJvKkcuSClEX2clcWQvRjtqITRwa01MIk9mW1JQREwtbUg9WGA1MFlJcCF1PiFlPWdeOUZzaClPQyVJP042UGsxXV1BY11rbW46JD1pKV5EU2kvJVpiaUJaXURqTCVZcW5MNC5cXWNpc1I1MjQ5WVpzWVUtTFMhMC9bXUZMKkEpcysmOy9GS2MuNVIuYSk/Y0Y6YV1eSSNQKztDbyI4TyZhcyMoSjJZU1lpanUtaVk3N3AyP29nUmBDQ2dpMkBHJC8xSyszWCRRLUVQTWJKOGNkYC89OWxuMXQhOks4OzIyRll0Nj8kRWo3UmttIz1tcy9sO0pxRVNDJ2sjNyE4c29vYltnJz0hNSZPTW9vWFVpPFYtXl9qTldoMjFrL2dfVmIjJ2YtaFYoLUgwP0piJjUxKSdvJDsrKjZvdFxCOSlhY1huQDYlTjEobUtkJzJXJicnNm87ZyQsUjwzLnFsRWktW0YpSTxTWGw4W0A9M1N0SktKRkljSS5WVFxOaTg5JFgxQzxwWVhgUlBaSjolRWlXW29QUGxIOVcoRVFfMDQqOU4qLWlfYSMpSStQSzRKSTlmcVJyOmE+PEVYSkY/UCw6ZGdWVScySVtyLGJdSj91LlJAdEBSKD9ETSRUXiNLczhXKzVFX29dODMjKWROZE9CYSpJVzdnRVdJWHBRUGlaXz0hX1h0XmotSXBfTDBJOkZPZFdJazZORG4pUTNaMnI2KkBZPSJFdChRIWdPN0AyX0w2czkvIi8obXFgWjZTPWFHOyUrK3NTcEVqJEZDRl1QUTJrTFYtUCkkXmxSJUZSJDkxa15nTjRTQ3A0YkhWbzluP1Q7KzJFJCxgPmFtVFFmOj5hV2A9UitOSDVbPiRwdFBCMTwkNTwhSDEhKF9VcSwxQCdJNFZELlgqcGNNLUBKakBcPG9eMjd1b2hPdDo2WyVCT10haC9EOTUuaDUlKEluVDVCQkxqb0czWDUtWGpnYyMiYGhaPXBjQDE9NDZyciQ5aHFQTlFCW2tmPmImYC03TiYwT1xrNXIjNF0yIU9zN0IkbTVGYzk7RDYpPl02JFFuXDc6Xm1QcSk9dDg7Tm1qTTJUITNASyJGJXBlXSopbkY3P1hDK3FUXFdcaUxKKSk9W1QwWiM0XkZwQ0gyNT0zJygobFNQKCo9I1tAYGxvLjk/WTwmUDZKTGskZj49P0ozXV4/IyFTLiNURU5kS2lNUV43W2xtUExmQ0laLVlwJEYiXkRCU0pidV8iIzM+UVV1QDFWQzRJWXRvdFErLysuYUVYXWZTRUpUKUo1Z05tdDMkcHFNayFANS5WOm5SbT5rM2JNJSgwVXVpQ1lNQzBGST8nciQtVV5YTjhdJmtlPnJVJjlULF8zJllAMk9OXTVPM2dsbS1UI1NvV0ZSP2Y3LD4mNixzM1JpYS9CMCJpSDdiL0QtTSlhOlRNV3RLTFY5RkdnLi9hJSIkODA5WCkzPmBKX1w3PD8uKVxyayY6WzdpY1ZXU0hmbkVtJU1bWEosMCk8WFU4OXFoZilbWUA4KHJfcEIoMzVKUSleMV1obU91bVtyXkhCNGlKbFwvK0NGSV4yKUxPYUg1M1YxOTJmQyRjNyMiSyFSS3BaOHI6W1ZXIykwSkEjJi1rXW5XM0claysoQ2JHJys+ZmtOOU8nQkJXUSMiUi4+PmxwIl9lNzw4TExGVj4tSl1VQyQhOjEsLDI8Um04WGZlJltdPiVCTVVgRyFTQmg1UkVuLEU0aCYjal4zUUJDbE9QZUg7W1Q8Ul08MG5GRUdvTkZVaC5gNllxcC1eLHUiP0NuOFwmXyR0S2dYPmRoPkJUZFNCZTMlU05FOCxlOScrWW5wSm9gRzUlKyRROjdLbVhiLGEkWTdHLG9BcHBtRDxFIVEwaVwwQypOVixnMTw+Tzw9dCNRRml1WjhzXX4+ZW5kc3RyZWFtCmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA1ODQKPj4Kc3RyZWFtCkdhdG4iPyNRMmQnU2MpUCgkQj1AJy4jQnBGKkZVUEFzb3FSQ1dOa2UlaCpbZFMoVVA2cnIhPiZNNSQjRFI4Zi1MXzwzXT0zTmwuYk1OJiVqWDkjaChASWNbNkdgV1wrSStPLXEiblU3P0QzOjErY3VbK0M5KmRwX2tZPyR1KypCUSY2PzY2W0pAK1JrNipIa0JHYF9SOCFhSEFYVGJtW1hXdE9kLFA1LV5kKzVdSF5DV1BJJ0EmRlolQ1hBSmNcTDhLTkJyNC1NYylBYzcjTU9ncVZJaGlROHAxRVIndF8ma2Q9dTcvYSheWCs/cU9NNSpFR3Mjb0xSbERORkRZXixxTGdJb1xYMmMtK2o+dTFYYlc6TF83UXFnQERvJnApIWxQMlxpIjY4NktgKys3WSlPJSZoOCtSSEk3MWFjTT50L3FqQ3U8KTRsQTliZGxgPDBUSUQqL1gmUGssZC04J1lrKzRpOWJwKkI6Pi9yS1IjIVQ7WyhEX2o/ajJORTVgL1FTJiZlMVw8VERQQipSLFBBR2JERWAyQ15dRFRFUTEwZW1SdEg+Zmd0bSdsYDlaKEpQckJOdCE4RCthT1NnTFEyTmsyNUVYMGZfbllTVkRBdCMtVz5RTmZYWVBMRC9BRGZyTmZYYEhKXFdEbSZrTkZSQ2FfRlZzYCdFYXEpYU5zZVNoUktpW0RFVDkkOG5ZTHViYDxDblgqOTFLbzdrbWFyNGFMVmE3OU9ca1Z0Xm9BM0hzREFNMz9IZidjOiYmISxbUUIkM34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTEKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MjQgMDAwMDAgbiAKMDAwMDAwMDcyOCAwMDAwMCBuIAowMDAwMDAwNzk2IDAwMDAwIG4gCjAwMDAwMDEwNzYgMDAwMDAgbiAKMDAwMDAwMTE0MSAwMDAwMCBuIAowMDAwMDAzNDU4IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGRmZTNlMzY1ZWU2OWIxNTQyNGRlNTI1MjA2MWM0NDY3PjxkZmUzZTM2NWVlNjliMTU0MjRkZTUyNTIwNjFjNDQ2Nz5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNyAwIFIKL1Jvb3QgNiAwIFIKL1NpemUgMTEKPj4Kc3RhcnR4cmVmCjQxMzMKJSVFT0YK";
-(()=>{try{const bin=atob(PDF_B64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);window.PDF_URL=URL.createObjectURL(new Blob([u],{type:'application/pdf'}))}catch(e){window.PDF_URL='Ayan_Sarkar_Resume.pdf'}})();
-document.addEventListener('click',e=>{const a=e.target.closest('[data-pdf]');if(a)a.href=window.PDF_URL},true);
-const EMAIL='ayansarkarr6@gmail.com';
-const LINKS={
- linkedin:{n:'LinkedIn',u:'https://linkedin.com/in/ayansarkarrr',p:'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'},
- mail:{n:'Email',u:'',p:'M2 5.5A2.5 2.5 0 014.5 3h15A2.5 2.5 0 0122 5.5v13a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 012 18.5zM4.5 5a.5.5 0 00-.5.5v.379l8 5.333 8-5.333V5.5a.5.5 0 00-.5-.5zM20 7.714l-7.445 4.964a1 1 0 01-1.11 0L4 7.714V18.5a.5.5 0 00.5.5h15a.5.5 0 00.5-.5z'},
- x:{n:'X',u:'https://x.com/yeaayan',p:'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'},
- instagram:{n:'Instagram',u:'https://instagram.com/yeaayan',p:'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z'}
-};
-const ico=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${LINKS[k].p}"/></svg>`;
-const acc=(t,s,d,m)=>`<div class="item acc" tabindex="0" role="button" aria-expanded="false"><div class="t">${t}<small>${s}<span class="pm">+</span></small></div><p>${d}</p><div class="more"><div>${m}</div></div></div>`;
-const item=(t,s,d)=>`<div class="item"><div class="t">${t}<small>${s}</small></div><p>${d}</p></div>`;
-
-const W={
-ask:{t:'Ask',h:`<h3>Ask about Ayan</h3><div class="chat"><div class="b">Hi, I'm a quick guide to Ayan's work. What would you like to know?</div></div><div class="qs"></div>`,init(w){
- const QA=[['What does Ayan do?','Ayan is a web developer from Siliguri. He builds websites and web apps for people, shops and businesses: online stores, portfolios, business sites, course platforms and custom apps.'],
- ['What has he built?','He designed, built and launched Uniqou, a platform where students find teammates, co-founders and hackathon partners. He also builds websites for clients and co-runs an AI film agency.'],
- ['Is he taking on new work?',`Yes. He is open to client projects of any size, and to AI or product roles. The quickest way to reach him is <a class="l" href="mailto:${EMAIL}">${EMAIL}</a>.`],
- ['What is he learning now?','Mobile apps, Python, Three.js for 3D on the web, and the new AI tools that keep launching. He keeps up so his clients get better work, faster.'],
- ['What does he do for fun?','He draws as a hobby, and loves bike riding and camping, trying local food and exploring different cultures.']];
- const chat=w.querySelector('.chat'),qs=w.querySelector('.qs'),body=w.querySelector('.body');
- const down=()=>body.scrollTo({top:1e5,behavior:'smooth'});
- QA.forEach(([q,a])=>{const b=document.createElement('button');b.className='q';b.textContent=q;
-  b.onclick=()=>{b.disabled=true;
-   const me=document.createElement('div');me.className='b me';me.textContent=q;chat.append(me);
-   const t=document.createElement('div');t.className='b dots';t.innerHTML='<span></span><span></span><span></span>';chat.append(t);down();
-   setTimeout(()=>{t.classList.remove('dots');t.innerHTML=a;down()},750)};
-  qs.append(b)});
-}},
-work:{t:'Work',h:`<h3>Selected work</h3><p class="sub">Tap a project to see more.</p>
-${acc('Uniqou','Live · 2026','A platform that helps students find their next project teammate, co-founder or hackathon partner.','<ul><li>Create a profile and showcase what you are working on</li><li>Browse other students and send connection requests</li><li>Chat in real time once connected</li><li>Discover people through a live feed</li><li>Share project updates and progress posts</li></ul>')}
-${acc('Client projects','Ongoing','Websites and web apps for clients: online stores, business sites, portfolios, course platforms and custom apps.','<ul><li>Online stores and e-commerce sites</li><li>Business and shop websites</li><li>Portfolio sites for creators and freelancers</li><li>Course and digital product sales pages</li><li>Custom web apps with accounts and dashboards</li></ul>')}
-${item('AI film agency','Partnership','I co-run an agency that produces AI-generated film and video for clients.')}
-<a class="btn p" href="https://uniqou.in" target="_blank" rel="noopener">Visit uniqou.in</a>`},
-services:{t:'Services',h:`<h3>What I can build for you</h3>
-${item('Online stores','','A complete shopping site for whatever you sell: products, cart, checkout and everything in between.')}
-${item('Business and shop websites','','A clear, professional site for your business or shop that explains what you do, builds trust and makes it easy for customers to reach you.')}
-${item('Portfolio websites','','A personal site for creators, freelancers and professionals — shows your work and gets you noticed.')}
-${item('Course and product pages','','Landing pages and checkout flows for selling online courses, ebooks and digital memberships.')}
-${item('Web apps','','Custom web applications with user accounts, real-time features and dashboards: the full product behind your idea.')}
-${item('Social media growth','','Content strategy and creative direction for Instagram and short-form video, based on real experience growing an audience from zero.')}
-<a class="btn p" href="mailto:${EMAIL}?subject=Project%20inquiry">Start a project</a>`},
-skills:{t:'Skills',h:`<h3>Skills</h3>
-<div class="grp">Core skills</div>
-<div class="chips"><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">HTML &amp; CSS</span><span class="chip">AI-assisted development</span><span class="chip">Responsive web design</span><span class="chip">Full-stack prototyping</span><span class="chip">API integration</span><span class="chip">Database &amp; authentication</span><span class="chip">Git &amp; GitHub</span><span class="chip">Deployment</span></div>
-<div class="grp">AI workflow</div>
-<div class="chips"><span class="chip">ChatGPT</span><span class="chip">Codex</span><span class="chip">Claude</span><span class="chip">Prompt engineering</span><span class="chip">Rapid prototyping</span></div>
-<div class="grp">Product &amp; growth</div>
-<div class="chips"><span class="chip">MVP strategy</span><span class="chip">Product development</span><span class="chip">User research</span><span class="chip">Social media marketing</span><span class="chip">Instagram growth</span><span class="chip">Copywriting</span></div>
-<div class="grp">Exploring</div>
-<div class="chips"><span class="chip">Python</span><span class="chip">Three.js</span></div>
-<div class="grp">Also</div><div class="chips"><span class="chip">Figma</span><span class="chip">Canva</span><span class="chip">Sketch &amp; illustration</span><span class="chip">SolidWorks</span><span class="chip">AutoCAD</span></div>`},
-timeline:{t:'Timeline',h:`<h3>Timeline</h3>
-${item('Freelance developer','2026 – now','Building websites and web apps for clients.')}
-${item('Founder, Uniqou','2026 – now','Designed, built and launched the platform solo.')}
-${item('JGEC, B.Tech Mechanical','2024 – 2026','Jalpaiguri Government Engineering College. Left to build full-time.')}
-${item('Class 12, Margreat (S.N.) English School','2024','Science (PCMB), 72%.')}
-${item('Reseller','Earlier','Bought and resold tech products like phones and laptops.')}
-${item('Artist (just a hobby)','Ongoing','Sketch and anime art for fun. The Instagram account has 8K+ followers.')}`},
-contact:{t:"Contact",h:`<h3>Contact</h3>
-<p>Have a project, or hiring for an AI or product role? Reach me directly, whichever is easiest for you.</p>
-<a class="btn p" href="mailto:${EMAIL}">${ico('mail')}${EMAIL}</a><button class="btn" data-copy>Copy email</button><br>
-<a class="btn" href="${LINKS.linkedin.u}" target="_blank" rel="noopener">${ico('linkedin')}LinkedIn</a><a class="btn" href="${LINKS.x.u}" target="_blank" rel="noopener">${ico('x')}X</a><a class="btn" href="${LINKS.instagram.u}" target="_blank" rel="noopener">${ico('instagram')}Instagram</a>
-<div class="grp">or share this website</div>
-<button class="btn" data-copylink>${ico('mail')}Copy website link</button>`},
-resume:{t:'Resume',wide:true,h:`<h3>Ayan Sarkar</h3>
-<p class="sub">Full-Stack Developer · Product Builder · Founder<br>${EMAIL} · <a class="l" href="https://linkedin.com/in/ayansarkarrr" target="_blank" rel="noopener">LinkedIn</a> · <a class="l" href="https://x.com/yeaayan" target="_blank" rel="noopener">x.com/yeaayan</a> · <a class="l" href="https://uniqou.in" target="_blank" rel="noopener">uniqou.in</a></p>
-<a class="btn p" href="#" data-pdf download="Ayan_Sarkar_Resume.pdf">Download PDF</a><a class="btn" href="#" data-pdf target="_blank" rel="noopener">View in browser</a>
-<div class="rh">Summary</div>
-<p>Full-stack developer and solo founder who shipped Uniqou — a real, live product — from zero to users, handling engineering, product, and growth end-to-end. Builds fast using AI-assisted development. Comfortable with ambiguity; focused on outcomes over tools.</p>
-<div class="rh">Experience</div>
-<div class="item"><div class="t">Founder &amp; Developer — Uniqou<small>2026 – Present</small></div><ul class="rl"><li>Accomplished a production-ready student networking platform, measured by [X] signups post-launch, by architecting a full-stack web application with real-time messaging, mutual connection graphs, and user authentication — solo, from first commit to live product.</li><li>Accomplished real-time message delivery at scale by designing a normalised relational database schema with optimised queries and efficient state management, powered by real-time infrastructure.</li><li>Accomplished [X]% month-on-month Instagram growth for the platform with zero ad spend, by executing a short-form video and graphic content strategy — same approach used to grow a personal art account to 8,000+ followers.</li></ul></div>
-<div class="item"><div class="t">Freelance Web Developer<small>2026 – Present</small></div><ul class="rl"><li>Accomplished end-to-end delivery of [X] client projects — including e-commerce stores, course platforms, and business sites — by owning design, development, and cloud deployment as a one-person team.</li><li>Reduced project turnaround time significantly by integrating AI development tools into the workflow without compromising code quality or client satisfaction.</li></ul></div>
-<div class="item"><div class="t">Partner — AI Film &amp; Video Agency<small>2026 – Present</small></div><ul class="rl"><li>Co-run a client-facing agency producing AI-generated video content; responsible for creative direction, production pipeline, and delivery.</li></ul></div>
-<div class="rh">Education</div>
-<div class="item"><div class="t">Jalpaiguri Government Engineering College (JGEC)<small>2024 – 2026</small></div><p>B.Tech, Mechanical Engineering · Left voluntarily to found and build Uniqou full-time.</p></div>
-<div class="item"><div class="t">Margreat (S.N.) English School<small>2024</small></div><p>Class 12, Science (PCMB).</p></div>
-<div class="rh">Skills</div>
-<p><b>Frontend:</b> Interactive web UIs, responsive design, component-based architecture, modern JavaScript<br><b>Backend &amp; Data:</b> Real-time databases, relational data modeling, REST API integration, user authentication systems<br><b>Deployment:</b> Cloud deployment, automated release pipelines, version control workflows<br><b>Product:</b> MVP scoping, user research, product-led growth, full-stack product ownership<br><b>AI &amp; Prototyping:</b> Rapid prototyping with AI tools, AI image and video generation, working with large language models<br><b>Design:</b> Interface design, wireframing, responsive UI/UX<br><b>Learning:</b> Python, 3D web graphics, TypeScript</p>
-<div class="rh">Languages</div><p>English, Hindi, Bengali</p>`}
-};
-
-const $=s=>document.querySelector(s),mob=()=>innerWidth<=700;
-let z=100,n=0;
-
-// nav
-const nav=$('#nav');
-nav.innerHTML=`<button data-home class="on">Home</button>`+Object.entries(W).map(([k,w])=>`<button data-k="${k}">${w.t}</button>`).join('');
-nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-home')){closeAll();scrollTo({top:0,behavior:'smooth'})}else openWin(b.dataset.k)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openWin(b.dataset.open)});
-$('#social').innerHTML=Object.keys(LINKS).map(k=>`<a href="${LINKS[k].u}" target="_blank" rel="noopener" aria-label="${LINKS[k].n}">${ico(k)}</a>`).join('');
-
-function openWin(k){
-  const ex=document.querySelector(`.win[data-k="${k}"]`);
-  if(ex){focus(ex);return}
-  if(mob())closeAll(true);
-  const d=W[k],w=document.createElement('section');
-  w.className='win';w.dataset.k=k;w.setAttribute('role','dialog');w.setAttribute('aria-label',d.t);
-  w.innerHTML=`<div class="bar"><b>${d.t}</b><button class="x" aria-label="Close ${d.t}">×</button></div><div class="body">${d.h}</div>`;
-  if(mob()){const s=document.createElement('div');s.className='scrim';s.onclick=()=>closeWin(w);document.body.append(s);document.body.style.overflow='hidden'}
-  document.body.append(w);
-  if(!mob()){
-    const Wd=w.offsetWidth,H=w.offsetHeight,off=(n++%6)*30;
-    w.style.left=Math.max(10,Math.min(innerWidth-Wd-10,(innerWidth-Wd)/2+off-60))+'px';
-    w.style.top=Math.max(80,Math.min(innerHeight-H-20,innerHeight*.16+off))+'px';
-    drag(w,w.querySelector('.bar'));
-  }
-  w.querySelector('.x').onclick=()=>closeWin(w);
-  if(d.init)d.init(w);
-  if(d.wide&&!mob())w.style.width='min(660px,92vw)';
-  if(mob())sheetDrag(w);
-  w.addEventListener('pointerdown',()=>focus(w));
-  focus(w);
-}
-function closeWin(w){
-  if(w.classList.contains('closing'))return;
-  w.classList.add('closing');
-  document.querySelectorAll('.scrim').forEach(s=>s.remove());document.body.style.overflow='';
-  setTimeout(()=>{w.remove();mark()},mob()?220:160);mark();
-}
-function closeAll(fast){document.querySelectorAll('.win').forEach(w=>{if(fast){w.remove()}else closeWin(w)});if(fast){document.querySelectorAll('.scrim').forEach(s=>s.remove());document.body.style.overflow=''}mark()}
-function focus(w){w.style.zIndex=++z;mark()}
-function mark(){
-  const top=[...document.querySelectorAll('.win:not(.closing)')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
-  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',top?b.dataset.k===top.dataset.k:b.hasAttribute('data-home')));
-  const on=nav.querySelector('.on');on&&on.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
-}
-function drag(w,h){
-  h.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.x'))return;
-    const sx=e.clientX-w.offsetLeft,sy=e.clientY-w.offsetTop;h.setPointerCapture(e.pointerId);
-    const mv=ev=>{w.style.left=Math.max(0,Math.min(innerWidth-120,ev.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-60,ev.clientY-sy))+'px'};
-    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up)};
-    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);
-  });
-}
-addEventListener('keydown',e=>{if(e.key==='Escape'){const t=[...document.querySelectorAll('.win:not(.closing)')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];t&&closeWin(t)}});
-
-// click ripple
-document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=document.createElement('div');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);r.onanimationend=()=>r.remove()});
-// toast + copy email
-const toast=m=>{let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('on'),1800)};
-document.addEventListener('click',e=>{if(e.target.closest('[data-copy]')){(navigator.clipboard?navigator.clipboard.writeText(EMAIL):Promise.reject()).then(()=>toast('Email copied'),()=>toast(EMAIL))}});
-document.addEventListener('click',e=>{if(e.target.closest('[data-copylink]')){const u=location.href.split('#')[0].split('?')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied'),()=>toast(u))}});
-// expandable cards
-const flip=el=>{const o=el.classList.toggle('open');el.setAttribute('aria-expanded',o)};
-document.addEventListener('click',e=>{const c=e.target.closest('.item.acc');if(c&&!e.target.closest('a'))flip(c)});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('acc')){e.preventDefault();flip(e.target)}});
-
-
-// swipe a sheet down to close it (mobile). Works from the top bar, or from the content when it is scrolled to the top.
-function sheetDrag(w){
- const bar=w.querySelector('.bar'),body=w.querySelector('.body');let y0=0,dy=0,on=false,can=false;
- w.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;on=false;can=bar.contains(e.target)||body.scrollTop<=0},{passive:true});
- w.addEventListener('touchmove',e=>{if(!can)return;dy=e.touches[0].clientY-y0;if(!on&&dy>8&&(bar.contains(e.target)||body.scrollTop<=0))on=true;if(on){e.preventDefault();w.classList.add('dragging');w.style.transform='translateY('+Math.max(0,dy)+'px)'}},{passive:false});
- const up=()=>{if(!on)return;w.classList.remove('dragging');on=false;if(dy>110)closeWin(w);else w.style.transform=''};
- w.addEventListener('touchend',up);w.addEventListener('touchcancel',up);
- bar.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.target.closest('.x'))return;const sy=e.clientY;let d=0;bar.setPointerCapture(e.pointerId);
-  const mv=ev=>{d=ev.clientY-sy;w.classList.add('dragging');w.style.transform='translateY('+Math.max(0,d)+'px)'};
-  const end=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',end);bar.removeEventListener('pointercancel',end);w.classList.remove('dragging');if(d>110)closeWin(w);else w.style.transform=''};
-  bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end)});
-}
-// dark / light mode
-const SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>';
-const theme=t=>{document.documentElement.dataset.theme=t;$('#th').innerHTML=t==='dark'?SUN:MOON;try{localStorage.setItem('theme',t)}catch(e){}const m=document.querySelector('meta[name=theme-color]');m&&m.setAttribute('content',t==='dark'?'#0c0c0e':'#f7f6f3')};
-theme(document.documentElement.dataset.theme||'dark');
-$('#th').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-// show that the menu scrolls: fade on the right edge + one small nudge on phones
-const fadeChk=()=>nav.classList.toggle('fade',nav.scrollLeft+nav.clientWidth<nav.scrollWidth-6);
-nav.addEventListener('scroll',fadeChk,{passive:true});addEventListener('resize',fadeChk);fadeChk();
-if(mob()&&nav.scrollWidth>nav.clientWidth&&!matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(()=>nav.scrollTo({left:90,behavior:'smooth'}),1300);setTimeout(()=>nav.scrollTo({left:0,behavior:'smooth'}),2300)}
-
-// contact form -> your email (FormSubmit). If sending fails, it offers a normal email link instead.
-const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'})+' local time'};tick();setInterval(tick,30000);
-</script>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span data-year>2026</span> Ayan Sarkar. Designed and built in Siliguri.</p>
+    <p class="foot-links">
+      <a data-email href="mailto:ayansarkarr6@gmail.com"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>Email</a>
+      <a data-link="linkedin" href="#"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>LinkedIn</a>
+      <a data-link="x" href="#"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>X</a>
+      <a data-link="instagram" href="#"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>Instagram</a>
+      <a data-link="github" href="#"><svg class="ico" viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>GitHub</a>
+      <button class="foot-play" type="button" data-play><svg class="ico" viewBox="0 0 640 512" aria-hidden="true"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"/></svg>Play a game</button>
+    </p>
+    <p class="credit">Brand icons by <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome</a> (CC BY 4.0). Concept sites use free stock photos from Pexels and Unsplash.</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/site.js"></script>
+<script type="module" src="js/hand3d.js"></script>
+<script src="js/game.js" defer></script>
 </body>
 </html>
