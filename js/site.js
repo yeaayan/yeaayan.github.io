@@ -29,6 +29,7 @@
     document.body.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', open);
   }
+  window.closeMenu = () => setMenu(false);
   menuBtn?.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   scrim.addEventListener('click', () => setMenu(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });

@@ -577,3 +577,14 @@ section { scroll-margin-top: 96px; }
 /* swipe rows on phones: no visible scrollbar, finger swipe still works */
 .phones { scrollbar-width: none; -ms-overflow-style: none; }
 .phones::-webkit-scrollbar { display: none; }
+
+/* game: full screen on phones, so there is room to tap */
+.game { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.game-x { position: relative; z-index: 2; }
+@media (max-width: 599px) {
+  .game[open] { display: flex; }
+  .game { flex-direction: column; width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); border: 0; border-radius: 0; }
+  .game-screen { flex: 1; min-height: 0; background: #071A55; }
+  .game-screen canvas { width: 100%; height: 100%; }
+  .game-help { text-align: center; padding: 8px 0 4px; }
+}

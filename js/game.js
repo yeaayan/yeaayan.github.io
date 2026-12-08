@@ -1,7 +1,23 @@
 /* Night Drive: a tiny pixel tap game. Tap, click, Space or Up to jump.
    Opens from any [data-play] button. */
 (function () {
-  const W = 360, H = 140, GROUND = 112;
+  // wide screen on laptops, taller screen on phones; GROUND is the road line
+  let W = 360, H = 140, GROUND = 112, DY = 0;
+  function size() {
+    const phone = innerWidth < 600;
+    W = phone ? 210 : 360; H = 140;
+    if (phone && dlg) {
+      // fill the whole game area on phones
+      const r = dlg.querySelector('.game-screen').getBoundingClientRect();
+      H = Math.max(200, Math.min(460, Math.round(W * r.height / Math.max(1, r.width))));
+      dlg.querySelector('.game-help').textContent = 'Tap anywhere to jump. Hold for a higher jump.';
+    } else if (dlg) {
+      dlg.querySelector('.game-help').textContent = 'Click anywhere in the game, or press Space or the Up arrow to jump. Hold for a higher jump.';
+    }
+    GROUND = H - 28; DY = GROUND - 112;
+    if (cv) { cv.width = W; cv.height = H; ctx.imageSmoothingEnabled = false; }
+    stars = Array.from({ length: phone ? 46 : 34 }, () => ({ x: Math.random() * W, y: Math.random() * (60 + DY), p: Math.random() * 6 }));
+  }
   let dlg, cv, ctx, hud, msg, raf = 0, state = 'ready', last = 0;
   let car, obs, coins, speed, dist, score, coinPts = 0, best = 0, spawnIn, coinIn, t, holding = false, scroll = 0;
 
@@ -17,7 +33,7 @@
         <button class="game-x" type="button" aria-label="Close the game"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       </div>
       <div class="game-screen">
-        <canvas width="${W}" height="${H}" aria-label="Game screen"></canvas>
+        <canvas aria-label="Game screen"></canvas>
         <p class="game-hud" aria-live="off"></p>
         <p class="game-msg"></p>
       </div>
@@ -27,9 +43,12 @@
     hud = dlg.querySelector('.game-hud'); msg = dlg.querySelector('.game-msg');
     dlg.querySelector('.game-x').addEventListener('click', close);
     dlg.addEventListener('close', stop);
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-    const scr = dlg.querySelector('.game-screen');
-    scr.addEventListener('pointerdown', (e) => { e.preventDefault(); press(); });
+    // tap anywhere on the game panel (or the dimmed area around it) to jump; only the X closes it
+    dlg.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.game-x')) return;
+      e.preventDefault(); press();
+    });
+    dlg.addEventListener('cancel', () => {}); // Esc still closes
     addEventListener('pointerup', () => { holding = false; });
     addEventListener('keydown', (e) => {
       if (!dlg.open) return;
@@ -41,8 +60,10 @@
 
   function open() {
     if (!dlg) build();
+    dlg.showModal();
+    size();
     reset(); state = 'ready'; show('Tap to start');
-    dlg.showModal(); loop(performance.now());
+    loop(performance.now());
   }
   function close() { dlg.close(); }
   function stop() { cancelAnimationFrame(raf); raf = 0; }
@@ -115,7 +136,7 @@
   };
   function px(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); }
 
-  const stars = Array.from({ length: 34 }, () => ({ x: Math.random() * W, y: Math.random() * 60, p: Math.random() * 6 }));
+  let stars = [];
   function mountains(off, base, amp, col, snow) {
     for (let x = 0; x < W; x++) {
       const wx = x + off;
@@ -128,18 +149,18 @@
   }
   function draw() {
     // sky bands
-    px(0, 0, W, 40, C.sky1); px(0, 40, W, 30, C.sky2); px(0, 70, W, 40, C.sky3);
-    for (let y = 38; y < 42; y += 2) for (let x = (y % 4); x < W; x += 4) px(x, y, 1, 1, C.sky2);
-    for (let y = 68; y < 72; y += 2) for (let x = (y % 4); x < W; x += 4) px(x, y, 1, 1, C.sky3);
+    px(0, 0, W, 40 + DY, C.sky1); px(0, 40 + DY, W, 30, C.sky2); px(0, 70 + DY, W, 40, C.sky3);
+    for (let y = 38 + DY; y < 42 + DY; y += 2) for (let x = (y % 4); x < W; x += 4) px(x, y, 1, 1, C.sky2);
+    for (let y = 68 + DY; y < 72 + DY; y += 2) for (let x = (y % 4); x < W; x += 4) px(x, y, 1, 1, C.sky3);
     stars.forEach((s) => { if (Math.sin(t * 0.05 + s.p) > -0.3) px(s.x, s.y, 1, 1, C.star); });
     // moon
     px(60, 14, 8, 8, '#EEF2FF'); px(59, 16, 10, 4, '#EEF2FF'); px(62, 15, 2, 2, '#C9D5FF');
-    mountains(scroll * 0.04 + 900, 86, 46, C.mntFar, true);
-    mountains(scroll * 0.1, 96, 34, C.mnt, true);
-    mountains(scroll * 0.3 + 500, 108, 12, C.hill, false);
+    mountains(scroll * 0.04 + 900, 86 + DY, 46 + DY * 0.25, C.mntFar, true);
+    mountains(scroll * 0.1, 96 + DY, 34 + DY * 0.15, C.mnt, true);
+    mountains(scroll * 0.3 + 500, 108 + DY, 12, C.hill, false);
     // lamp posts
     const lp = 90, lo = (scroll * 0.9) % lp;
-    for (let x = -lo; x < W; x += lp) { px(x, 84, 2, 28, '#13268A'); px(x - 4, 84, 8, 2, '#13268A'); px(x - 4, 86, 3, 2, C.light); }
+    for (let x = -lo; x < W; x += lp) { px(x, 84 + DY, 2, 28, '#13268A'); px(x - 4, 84 + DY, 8, 2, '#13268A'); px(x - 4, 86 + DY, 3, 2, C.light); }
     // road
     px(0, GROUND, W, H - GROUND, C.road); px(0, GROUND, W, 2, C.edge);
     const dl = 26, d0 = scroll % dl;
@@ -182,8 +203,7 @@
     const b = e.target.closest('[data-play]');
     if (!b) return;
     e.preventDefault();
-    document.getElementById('nav')?.classList.remove('open');
-    document.body.classList.remove('menu-open');
+    if (window.closeMenu) window.closeMenu();
     open();
   });
 })();
