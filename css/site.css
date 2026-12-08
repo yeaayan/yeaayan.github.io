@@ -643,7 +643,7 @@ section { scroll-margin-top: 96px; }
 @media (prefers-reduced-motion: reduce) { .g-btn.nope { animation: none; } }
 
 /* small blocks loader where the card hand will appear, only while it is still loading */
-.stage-load { position: absolute; left: calc(50% + 17vw); top: 48%; transform: translate(-50%, -50%) scale(1.4); pointer-events: none; animation-delay: .6s; }
+.stage-load { position: absolute; left: calc(50% + 17vw); top: 48%; transform: translate(-50%, -50%) scale(1.4); pointer-events: none; animation-delay: 1.2s; }
 .stage-load i { background: #BFD0FF; }
 .stage.ready .stage-load { display: none; }
 @media (max-width: 899px) { .stage-load { left: 50%; top: 50%; } }
@@ -656,3 +656,10 @@ section { scroll-margin-top: 96px; }
 
 /* no blue/teal flash on Android when tapping the game or the card hand */
 .game, .game *, .stage, .stage * { -webkit-tap-highlight-color: transparent; }
+
+/* laptops: keep the card bar below the buttons, and size the headline by screen height as well as width */
+@media (min-width: 900px) {
+  .hero { padding-bottom: 116px; }
+  .hero h1 { font-size: clamp(50px, min(7vw, 12.5vh), 104px); }
+  .hero-in { padding-top: clamp(28px, 7vh, 104px); }
+}
