@@ -653,3 +653,6 @@ section { scroll-margin-top: 96px; }
 /* tighter gap between the hero and the intro on phones */
 @media (max-width: 700px) { .intro-sec { padding-top: 60px; } }
 @media (max-width: 400px) { .game h2 { font-size: 25px; white-space: nowrap; } .game-garage-btn { gap: 8px; padding-left: 12px; } }
+
+/* no blue/teal flash on Android when tapping the game or the card hand */
+.game, .game *, .stage, .stage * { -webkit-tap-highlight-color: transparent; }

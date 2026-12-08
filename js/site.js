@@ -133,7 +133,7 @@
     const cap = $('[data-hand-caption]'); if (cap) cap.hidden = true;
   }
   addEventListener('hand3d-failed', fallback);
-  if ($('[data-hand]')) setTimeout(fallback, 9000);
+  if ($('[data-hand]')) setTimeout(fallback, 15000); // give slow connections time to fetch the 3D library
 
   // ---------- gentle 3D tilt on work images ----------
   if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
