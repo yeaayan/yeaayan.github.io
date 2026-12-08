@@ -63,7 +63,7 @@
       document.fonts.load('600 26px "Bricolage Grotesque"')
     ];
     await Promise.race([Promise.all(fontLoads), new Promise((r) => setTimeout(r, 2500))]);
-    await Promise.all(CARDS.filter((c) => c.art).map(async (c) => { imgs[c.id] = await load(c.art); }).concat(load('img/ayan-can@2x.webp').then((i) => { imgs.__me = i; })));
+    await Promise.all(CARDS.filter((c) => c.art).map(async (c) => { imgs[c.id] = await load(c.art); }).concat(load('img/ayan-avatar@2x.webp').then((i) => { imgs.__me = i; })));
   })();
 
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
