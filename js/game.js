@@ -14,14 +14,14 @@
   // ---------- garage: cars and maps bought with coins ----------
   const CARS = [
     { id: 'hatch', name: 'Hatchback', price: 0, perk: 'Your first ride. Quick and simple.' },
-    { id: 'taxi', name: 'Yellow taxi', price: 20, perk: 'Coin magnet: nearby coins fly to you.' },
-    { id: 'jeep', name: 'Hill jeep', price: 50, perk: 'Big springs: every jump goes higher.' },
-    { id: 'train', name: 'Toy train', price: 100, perk: 'Steam shield: survives one crash every run.' }
+    { id: 'taxi', name: 'Yellow taxi', price: 200, perk: 'Coin magnet: nearby coins fly to you.' },
+    { id: 'jeep', name: 'Hill jeep', price: 500, perk: 'Big springs: every jump goes higher.' },
+    { id: 'train', name: 'Toy train', price: 1000, perk: 'Steam shield: survives one crash every run.' }
   ];
   const MAPS = [
     { id: 'night', name: 'Siliguri night', price: 0, perk: 'Tea gardens under the moon.' },
-    { id: 'sunrise', name: 'Hill sunrise', price: 30, perk: 'Pink sky over the mountains.' },
-    { id: 'snow', name: 'Snowfall pass', price: 60, perk: 'Snow on the road up to the hills.' }
+    { id: 'sunrise', name: 'Hill sunrise', price: 200, perk: 'Pink sky over the mountains.' },
+    { id: 'snow', name: 'Snowfall pass', price: 500, perk: 'Snow on the road up to the hills.' }
   ];
   let save = { coins: 0, cars: ['hatch'], maps: ['night'], car: 'hatch', map: 'night' };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem('nightdrive-save') || '{}')); } catch (e) { /* storage blocked */ }
@@ -264,7 +264,7 @@
     }
     for (const c of coins) {
       if (Math.abs(c.x - (car.x + car.w / 2)) < 12 && Math.abs(c.y - (car.y + car.h / 2)) < 12) {
-        c.got = true; coinPts += 10; runCoins++; save.coins++; store(); window.sfx?.coin();
+        c.got = true; coinPts += 10; runCoins += 10; save.coins += 10; store(); window.sfx?.coin();
         pops.push({ x: c.x - 6, y: c.y - 8, life: 34, txt: '+10' });
         for (let i = 0; i < 6; i++) parts.push({ x: c.x, y: c.y, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.7) * 1.6, life: 16, c: '#FFE38A' });
       }
@@ -287,7 +287,7 @@
     for (let i = 0; i < 14; i++) parts.push({ x: car.x + car.w, y: car.y + 6, vx: (Math.random() - 0.3) * 2.4, vy: -Math.random() * 2, life: 30, c: i % 2 ? '#FF8A3D' : '#FFE38A' });
     if (score > best) { best = score; newBest = true; try { localStorage.setItem('nightdrive-best', best); } catch (e) { /* storage blocked */ } }
     hudText();
-    const got = runCoins ? ` +${runCoins} coin${runCoins > 1 ? 's' : ''}.` : '';
+    const got = runCoins ? ` +${runCoins} coins.` : '';
     show(newBest ? `New best: ${score}!${got} Tap to drive again` : `Crashed at ${score}.${got} Tap to drive again`);
   }
 
