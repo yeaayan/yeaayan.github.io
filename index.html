@@ -15,11 +15,38 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="preload" href="css/site.css" as="style">
+<link rel="stylesheet" href="css/site.css" media="print" onload="this.media='all';window.__css=1;document.dispatchEvent(new Event('css-ready'))">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Caveat:wght@600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Caveat:wght@600&display=swap"><style>.boot{display:none}</style></noscript>
+<style>
+/* page loader: only seen when the connection is slow (the blocks fade in after 0.4s) */
+.boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#123199;transition:opacity .35s}
+.boot.out{opacity:0;pointer-events:none}
+.blk{display:grid;grid-template-columns:repeat(3,8px);gap:3px;opacity:0;animation:blk-in .3s .4s forwards}
+.blk i{width:8px;height:8px;border-radius:2px;background:#BFD0FF;animation:blk 1.3s ease-in-out infinite;animation-delay:calc(var(--d)*.11s)}
+.blk i:nth-child(1){--d:0}.blk i:nth-child(2),.blk i:nth-child(4){--d:1}.blk i:nth-child(3),.blk i:nth-child(5),.blk i:nth-child(7){--d:2}.blk i:nth-child(6),.blk i:nth-child(8){--d:3}.blk i:nth-child(9){--d:4}
+@keyframes blk{0%,60%,100%{transform:scale(1)}30%{transform:scale(.3)}}
+@keyframes blk-in{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.blk i{animation:none}}
+</style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 </head>
 <body>
+<div class="boot" id="boot" role="status" aria-label="Loading"><span class="blk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<script>
+(function () {
+  // hide the loader as soon as the stylesheet is in and the page is parsed; fade only if it was on screen for a while
+  var b = document.getElementById('boot'), t0 = Date.now(), css = !!window.__css, dom = false, gone = false;
+  function hide() {
+    if (gone || !css || !dom) return; gone = true;
+    if (Date.now() - t0 > 380) { b.classList.add('out'); setTimeout(function () { b.remove(); }, 400); } else b.remove();
+  }
+  document.addEventListener('css-ready', function () { css = true; hide(); });
+  document.addEventListener('DOMContentLoaded', function () { dom = true; hide(); });
+  setTimeout(function () { css = dom = true; hide(); }, 12000);
+})();
+</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" data-top data-dark-hero>
   <div class="bar-in glass">
@@ -44,7 +71,7 @@
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="stage" data-hand tabindex="0" role="group" aria-label="Project cards. Use the left and right arrow keys to flip through them, and Enter to open the chosen one."></div>
+    <div class="stage" data-hand tabindex="0" role="group" aria-label="Project cards. Use the left and right arrow keys to flip through them, and Enter to open the chosen one."><span class="blk stage-load" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="status glass"><span class="dot" aria-hidden="true"></span><span data-availability>Taking new projects</span></p>
@@ -136,6 +163,5 @@
 <script src="js/cards.js"></script>
 <script src="js/site.js"></script>
 <script type="module" src="js/hand3d.js"></script>
-<script src="js/game.js" defer></script>
 </body>
 </html>

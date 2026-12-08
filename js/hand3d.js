@@ -8,6 +8,9 @@ const caption = document.querySelector('[data-hand-caption]');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 async function start() {
+  // on a slow or data-saving connection, skip the 3D library and show the light flat hand instead
+  const net = navigator.connection;
+  if (net && (net.saveData || /2g|3g/.test(net.effectiveType || ''))) throw new Error('slow connection, using the flat hand');
   THREE = await import('three');
   const { ready, drawCard, drawBack } = window.cardKit;
   const CARDS = window.CARDS;

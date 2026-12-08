@@ -1,6 +1,6 @@
 /* Night Drive: a small pixel tap game. Tap, click, Space or Up to jump (tap again in the air for a double jump).
    Coins go into a wallet that is kept between games; the garage spends them on cars and maps.
-   Opens from any [data-play] button. */
+   Loaded on demand: site.js fetches this file only when a [data-play] button is used. */
 (function () {
   // wide screen on laptops, taller screen on phones; GROUND is the road line
   let W = 360, H = 140, GROUND = 112, DY = 0, phone = false;
@@ -467,11 +467,6 @@
     raf = requestAnimationFrame(loop);
   }
 
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-play]');
-    if (!b) return;
-    e.preventDefault();
-    if (window.closeMenu) window.closeMenu();
-    open();
-  });
+  // site.js loads this file the first time someone presses Play, then calls open()
+  window.nightDrive = { open };
 })();

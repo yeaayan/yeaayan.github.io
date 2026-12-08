@@ -92,6 +92,26 @@
     e.currentTarget.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(m.body);
   });
 
+  // ---------- the game file loads only when someone wants to play ----------
+  let gameFile;
+  function loadGame() {
+    return gameFile || (gameFile = new Promise((ok, fail) => {
+      const sc = document.createElement('script'); sc.src = 'js/game.js';
+      sc.onload = ok; sc.onerror = () => { gameFile = null; fail(); };
+      document.head.appendChild(sc);
+    }));
+  }
+  // start fetching early when the pointer comes near a Play button
+  document.addEventListener('pointerover', (e) => { if (e.target.closest && e.target.closest('[data-play]')) loadGame(); }, { passive: true });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-play]');
+    if (!b) return;
+    e.preventDefault();
+    if (window.closeMenu) window.closeMenu();
+    b.classList.add('is-loading');
+    loadGame().then(() => window.nightDrive.open()).catch(() => {}).finally(() => b.classList.remove('is-loading'));
+  });
+
   // ---------- flat fallback when 3D cannot run (home only) ----------
   let fellBack = false;
   async function fallback() {

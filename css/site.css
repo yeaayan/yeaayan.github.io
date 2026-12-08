@@ -221,8 +221,8 @@ h1 {
   .caption { position: relative; order: 3; left: auto; bottom: auto; transform: none; margin: -8px auto 30px; width: calc(100% - 36px); max-width: 520px; flex-wrap: wrap; border-radius: 26px; }
   .cap-text { flex: 1; min-width: 0; }
   .cap-go { flex-basis: 100%; }
-  .flat-hand { bottom: 40px; height: 270px; }
-  .flat-card { left: 50%; width: 128px; transform: translateX(-50%) rotate(calc(var(--i) * 5deg)); }
+  .flat-hand { top: 24px; bottom: auto; height: 330px; }
+  .flat-card { left: 50%; width: 150px; transform: translateX(-50%) rotate(calc(var(--i) * 5deg)); }
 }
 
 /* ---------- page header (inner pages) ---------- */
@@ -640,3 +640,11 @@ section { scroll-margin-top: 96px; }
   .game-hud { gap: 10px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .g-btn.nope { animation: none; } }
+
+/* small blocks loader where the card hand will appear, only while it is still loading */
+.stage-load { position: absolute; left: calc(50% + 17vw); top: 48%; transform: translate(-50%, -50%) scale(1.4); pointer-events: none; animation-delay: .6s; }
+.stage-load i { background: #BFD0FF; }
+.stage.ready .stage-load { display: none; }
+@media (max-width: 899px) { .stage-load { left: 50%; top: 50%; } }
+/* Play button while the game file is on its way */
+[data-play].is-loading { opacity: .6; cursor: progress; }
