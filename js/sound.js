@@ -62,6 +62,8 @@
     buy() { [1047, 1319, 1568].forEach((f, i) => tone(f, 0, 0.12, 'square', 0.018, i * 0.06)); buzz(12); },
     nope() { tone(220, 160, 0.14, 'triangle', 0.04); buzz(20); },
     shield() { noise(0.12, 1800, 0.8, 0.07); tone(700, 1200, 0.16, 'sine', 0.04); buzz(15); },
+    // a soft, low rumble for the storm map
+    thunder() { noise(1.1, 160, 0.6, 0.11, 'lowpass'); noise(0.5, 90, 0.5, 0.08, 'lowpass', 0.25); },
     start() { tone(523, 0, 0.08, 'triangle', 0.03); tone(784, 0, 0.12, 'triangle', 0.03, 0.07); },
     toggle() {
       on = !on;

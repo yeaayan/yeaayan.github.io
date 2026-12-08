@@ -14,19 +14,21 @@
   // ---------- garage: cars and maps bought with coins ----------
   const CARS = [
     { id: 'hatch', name: 'Hatchback', price: 0, perk: 'Your first ride. Quick and simple.' },
-    { id: 'taxi', name: 'Yellow taxi', price: 200, perk: 'Coin magnet: nearby coins fly to you.' },
-    { id: 'jeep', name: 'Hill jeep', price: 500, perk: 'Big springs: every jump goes higher.' },
-    { id: 'train', name: 'Toy train', price: 1000, perk: 'Steam shield: survives one crash every run.' }
+    { id: 'taxi', name: 'Yellow taxi', price: 100, perk: 'Coin magnet: nearby coins fly to you.' },
+    { id: 'bike', name: 'Scooty bike', price: 150, perk: 'Triple jump: tap three times in the air.' },
+    { id: 'jeep', name: 'Hill jeep', price: 200, perk: 'Big springs: every jump goes higher.' },
+    { id: 'train', name: 'Toy train', price: 250, perk: 'Steam shield: survives one crash every run.' }
   ];
   const MAPS = [
     { id: 'night', name: 'Siliguri night', price: 0, perk: 'Tea gardens under the moon.' },
-    { id: 'sunrise', name: 'Hill sunrise', price: 200, perk: 'Pink sky over the mountains.' },
-    { id: 'snow', name: 'Snowfall pass', price: 500, perk: 'Snow on the road up to the hills.' }
+    { id: 'sunrise', name: 'Hill sunrise', price: 100, perk: 'Pink sky over the mountains.' },
+    { id: 'storm', name: 'Monsoon storm', price: 150, perk: 'Heavy rain, thunder and lightning.' },
+    { id: 'snow', name: 'Snowfall pass', price: 200, perk: 'Snow on the road up to the hills.' }
   ];
   let save = { coins: 0, cars: ['hatch'], maps: ['night'], car: 'hatch', map: 'night' };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem('nightdrive-save') || '{}')); } catch (e) { /* storage blocked */ }
   function store() { try { localStorage.setItem('nightdrive-save', JSON.stringify(save)); } catch (e) { /* storage blocked */ } }
-  let runCoins = 0, shield = 0, flakes = [], garage, gTab = 'cars', gChanged = false;
+  let runCoins = 0, shield = 0, flakes = [], drops = [], flash = 0, boltIn = 200, bolt = null, garage, gTab = 'cars', gChanged = false;
 
   function size() {
     phone = innerWidth < 600;
@@ -42,6 +44,7 @@
     GROUND = H - 28; DY = GROUND - 112;
     if (cv) { cv.width = W; cv.height = H; ctx.imageSmoothingEnabled = false; }
     stars = Array.from({ length: phone ? 50 : 34 }, () => ({ x: Math.random() * W, y: Math.random() * (60 + DY * 0.8), p: Math.random() * 6 }));
+    drops = Array.from({ length: phone ? 170 : 200 }, () => ({ x: Math.random() * (W + 60), y: Math.random() * H, l: 3 + Math.floor(Math.random() * 3), s: 4 + Math.random() * 2.5 }));
     flakes = Array.from({ length: phone ? 70 : 60 }, () => ({ x: Math.random() * W, y: Math.random() * H, s: 0.25 + Math.random() * 0.45, d: Math.random() * 6 }));
     clouds = Array.from({ length: phone ? 5 : 3 }, (_, i) => ({ x: Math.random() * (W + 80), y: 12 + Math.random() * (30 + DY * 0.6), w: 18 + Math.random() * 20, s: 0.05 + Math.random() * 0.06 }));
   }
@@ -112,7 +115,7 @@
   function show(text) { msg.textContent = text; msg.hidden = !text; }
 
   function reset() {
-    car = { x: phone ? 26 : 34, y: GROUND - 12, vy: 0, w: 26, h: 12, on: true, jumps: 2 };
+    car = { x: phone ? 26 : 34, y: GROUND - 12, vy: 0, w: 26, h: 12, on: true, jumps: maxJumps() };
     runCoins = 0; shield = save.car === 'train' ? 1 : 0;
     obs = []; coins = []; birds = []; parts = []; pops = [];
     speed = 2.3; dist = 0; score = 0; coinPts = 0; spawnIn = 120; coinIn = 200; birdIn = 900; t = 0;
@@ -178,6 +181,10 @@
       sky1: '#3A1F6E', sky2: '#B4467F', sky3: '#FF9467', star: 'rgba(0,0,0,0)', mnt: '#5A2E74', mntFar: '#8A4A8E', snow: '#FFD9C2', hill: '#33205A',
       tea: '#2D6B45', teaD: '#1E4A31', road: '#2A1A44', line: '#FFD2A8', edge: '#FF8A5A', cloud: 'rgba(255,214,226,0.22)', lamp: '#6E5A8A'
     },
+    storm: {
+      sky1: '#0B111E', sky2: '#151E2E', sky3: '#223047', star: 'rgba(0,0,0,0)', mnt: '#1E2A3E', mntFar: '#2A3852', snow: '#56657E', hill: '#111827',
+      tea: '#1E3A31', teaD: '#152A24', road: '#0E131C', line: '#7F92AE', edge: '#3A4C68', cloud: 'rgba(95,110,140,0.45)', lamp: '#FFE38A'
+    },
     snow: {
       sky1: '#14244A', sky2: '#2D4670', sky3: '#5E7CA6', mnt: '#AFC2DD', mntFar: '#7F98BE', snow: '#FFFFFF', hill: '#D9E4F2',
       tea: '#EEF3FA', teaD: '#C3D1E4', road: '#27324A', line: '#FFFFFF', edge: '#A9C1E4', cloud: 'rgba(230,238,255,0.16)'
@@ -191,6 +198,7 @@
     if (state === 'paused') { state = 'run'; show(''); return; }
     jump();
   }
+  function maxJumps() { return save.car === 'bike' ? 3 : 2; }
   function jump() {
     if (car.jumps <= 0) return;
     const second = !car.on;
@@ -218,6 +226,19 @@
     if (!shoot && Math.random() < 0.003 * f) shoot = { x: 40 + Math.random() * W, y: 6 + Math.random() * (24 + DY * 0.4), life: 26 };
     if (shoot && --shoot.life <= 0) shoot = null;
     parts.forEach((p) => { p.x += p.vx * f; p.y += p.vy * f; p.vy += (p.g ?? 0.04) * f; p.life -= f; });
+    if (save.map === 'storm') {
+      drops.forEach((d) => { d.y += d.s * f; d.x -= (1.2 + (state === 'run' ? speed * 0.3 : 0)) * f; if (d.y > H) { d.y = -6; d.x = Math.random() * (W + 60); } });
+      if (flash > 0) flash -= f;
+      if (bolt && (bolt.life -= f) <= 0) bolt = null;
+      boltIn -= f;
+      if (boltIn <= 0) {
+        boltIn = 260 + Math.random() * 420; flash = 14;
+        const pts = []; let y = 0, x = 30 + Math.random() * (W - 60);
+        while (y < 70 + DY) { pts.push([x, y]); y += 6 + Math.random() * 8; x += (Math.random() - 0.5) * 14; }
+        bolt = { pts, life: 8 };
+        setTimeout(() => { if (dlg.open) window.sfx?.thunder(); }, 120 + Math.random() * 380);
+      }
+    }
     if (save.map === 'snow') flakes.forEach((k) => { k.y += k.s * f; k.x += (Math.sin(t * 0.03 + k.d) * 0.15 - (state === 'run' ? speed * 0.12 : 0.05)) * f; if (k.y > H) { k.y = -2; k.x = Math.random() * (W + 40); } if (k.x < -2) k.x += W + 4; }); parts = parts.filter((p) => p.life > 0);
     pops.forEach((p) => { p.y -= 0.35 * f; p.life -= f; }); pops = pops.filter((p) => p.life > 0);
     if (banner && (banner.life -= f) <= 0) banner = null;
@@ -232,7 +253,7 @@
     car.vy += g * f; car.y += car.vy * f;
     if (car.y >= GROUND - car.h) {
       if (!car.on) puff(car.x + 6, GROUND, '#3A4A80', 5);
-      car.y = GROUND - car.h; car.vy = 0; car.on = true; car.jumps = 2;
+      car.y = GROUND - car.h; car.vy = 0; car.on = true; car.jumps = maxJumps();
     }
     if (save.car === 'train' && Math.floor(t) % 7 === 0) parts.push({ x: car.x + 20, y: car.y - 3, vx: -0.5 - speed * 0.25, vy: -0.35 - Math.random() * 0.3, life: 26, c: 'rgba(225,232,255,0.55)', g: -0.004 });
     spawnIn -= dx; if (spawnIn <= 0) spawn();
@@ -338,7 +359,7 @@
       ctx.fillStyle = 'rgba(255,214,150,0.18)'; ctx.beginPath(); ctx.arc(sx, sy, 24, 0, 7); ctx.fill();
       ctx.fillStyle = '#FFD58A'; ctx.beginPath(); ctx.arc(sx, sy, 15, 0, 7); ctx.fill();
       ctx.fillStyle = '#FFE9B8'; ctx.beginPath(); ctx.arc(sx - 3, sy - 3, 8, 0, 7); ctx.fill();
-    } else {
+    } else if (save.map !== 'storm') {
       // moon (lower on tall phone screens)
       const my = 14 + Math.round(DY * 0.28), mx = phone ? W - 52 : 60;
       px(mx - 2, my - 2, 14, 14, 'rgba(238,242,255,0.08)');
@@ -394,6 +415,11 @@
     if (!car.on && car.y < GROUND - car.h - 2) px(car.x + 6, GROUND + 3, 14, 2, 'rgba(0,0,0,0.25)');
     // snow falls in front of everything
     if (save.map === 'snow') flakes.forEach((k) => px(k.x, k.y, 1, 1, 'rgba(255,255,255,0.85)'));
+    if (save.map === 'storm') {
+      drops.forEach((d) => { for (let i = 0; i < d.l; i++) px(d.x - i * 0.4, d.y + i, 1, 1, 'rgba(170,195,235,0.55)'); });
+      if (bolt) { ctx.strokeStyle = '#F4F7FF'; ctx.lineWidth = 1.5; ctx.beginPath(); bolt.pts.forEach(([a, c], i) => (i ? ctx.lineTo(a, c) : ctx.moveTo(a, c))); ctx.stroke(); }
+      if (flash > 0) { ctx.fillStyle = `rgba(220,230,255,${Math.min(0.45, flash / 14 * 0.45)})`; ctx.fillRect(-4, -4, W + 8, H + 8); }
+    }
     // floating +10 and level banner
     ctx.font = 'bold 8px monospace'; ctx.textBaseline = 'top';
     pops.forEach((p) => { ctx.fillStyle = `rgba(255,227,138,${Math.min(1, p.life / 20)})`; ctx.fillText(p.txt, Math.round(p.x), Math.round(p.y)); });
@@ -423,6 +449,13 @@
       px(x - 2, y + 3 - b, 3, 6, C.wheel); px(x - 1, y + 5 - b, 1, 2, C.hub);
       px(x + 24, y + 5 - b, 2, 2, C.light); px(x + 25, y + 8 - b, 2, 1, '#9AA8CC');
       wheels([x + 3, x + 18], 6);
+    } else if (id === 'bike') {
+      // a small scooty with a rider in a yellow helmet
+      px(x + 9, y - 6 - b, 5, 4, '#FFD34D'); px(x + 12, y - 5 - b, 2, 2, C.glass);
+      px(x + 8, y - 2 - b, 5, 5, '#2453F0'); px(x + 12, y - b, 5, 2, '#2453F0'); px(x + 7, y + 3 - b, 4, 3, '#1A3FC4');
+      px(x + 3, y + 5 - b, 16, 3, '#E04848'); px(x + 16, y + 2 - b, 4, 6, '#E04848'); px(x + 4, y + 4 - b, 6, 1, '#222');
+      px(x + 18, y + 1 - b, 2, 2, '#9AA8CC'); px(x + 20, y + 4 - b, 2, 2, C.light); px(x, y + 7 - b, 4, 1, '#9AA8CC');
+      [x + 2, x + 17].forEach((wx) => { px(wx, y + 8, 6, 5, C.wheel); px(wx + 2 + spin, y + 10, 2, 2, C.hub); });
     } else if (id === 'train') {
       px(x, y - 1 - b, 10, 11, '#1D3FA8'); px(x - 1, y - 2 - b, 12, 2, '#13286E'); px(x + 2, y + 1 - b, 5, 3, C.glass);
       px(x + 10, y + 3 - b, 14, 7, '#2E5BD8'); px(x + 10, y + 3 - b, 14, 1, '#6E8DFF'); px(x + 12, y + 6 - b, 12, 1, '#FFD34D');
@@ -448,7 +481,10 @@
     const old = Object.assign({}, C); Object.assign(C, BASE, PAL[id]);
     px(0, 0, 64, 12, C.sky1); px(0, 12, 64, 8, C.sky2); px(0, 20, 64, 8, C.sky3);
     if (id === 'sunrise') { ctx.fillStyle = '#FFD58A'; ctx.beginPath(); ctx.arc(44, 22, 6, 0, 7); ctx.fill(); }
-    else { [[6, 3], [19, 7], [31, 2], [55, 9], [12, 11]].forEach(([a, c]) => px(a, c, 1, 1, C.star)); px(46, 3, 5, 5, '#EEF2FF'); }
+    else if (id === 'storm') {
+      [[6, 3, 20], [28, 5, 24], [50, 2, 14]].forEach(([a, c, w]) => { px(a, c, w, 3, 'rgba(95,110,140,0.9)'); px(a + 3, c - 1, w - 6, 1, 'rgba(95,110,140,0.9)'); });
+      ctx.strokeStyle = '#F4F7FF'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(40.5, 7); ctx.lineTo(37.5, 12); ctx.lineTo(41.5, 15); ctx.lineTo(38.5, 21); ctx.stroke();
+    } else { [[6, 3], [19, 7], [31, 2], [55, 9], [12, 11]].forEach(([a, c]) => px(a, c, 1, 1, C.star)); px(46, 3, 5, 5, '#EEF2FF'); }
     const tri = (v, p) => 1 - Math.abs(((v % p) / p) * 2 - 1);
     for (let x = 0; x < 64; x++) {
       const h1 = 14 * tri(x + 9, 40), h2 = 8 * tri(x + 23, 26);
@@ -457,6 +493,7 @@
     }
     px(0, 27, 64, 3, C.teaD); for (let x = 0; x < 64; x += 5) px(x, 26, 4, 2, C.tea);
     px(0, 30, 64, 6, C.road); px(0, 30, 64, 1, C.edge); for (let x = 2; x < 64; x += 10) px(x, 33, 5, 1, C.line);
+    if (id === 'storm') for (let i = 0; i < 26; i++) px((i * 23) % 64, (i * 13) % 34, 1, 2, 'rgba(170,195,235,0.7)');
     if (id === 'snow') [[4, 6], [14, 18], [27, 10], [38, 22], [50, 14], [58, 4], [21, 31], [45, 33], [9, 25]].forEach(([a, c]) => px(a, c, 1, 1, '#FFFFFF'));
     Object.assign(C, old); ctx = keep;
   }
