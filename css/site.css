@@ -302,12 +302,12 @@ section { scroll-margin-top: 96px; }
 .tall img { width: 100%; }
 .app-panel { margin: 0; border-radius: 24px; overflow: hidden; background: #E2E8F3; box-shadow: 0 30px 60px -28px rgba(7, 26, 85, .4); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
 .app-panel img { width: 100%; }
-.phones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: -60px 0 120px; }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 1000px; margin: -60px auto 120px; }
 .phones figure { margin: 0; border-radius: 22px; overflow: hidden; border: 5px solid #111; box-shadow: 0 20px 40px -18px rgba(7, 26, 85, .45); }
 .phones figcaption { font-size: 13.5px; color: var(--slate); padding: 10px 2px 0; background: var(--page); }
 .phones figure img { width: 100%; }
 .phones .ph { display: grid; gap: 0; }
-@media (max-width: 860px) { .phones { grid-template-columns: repeat(5, 160px); overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; margin-top: -50px; } .phones .ph { scroll-snap-align: start; } }
+@media (max-width: 860px) { .phones { grid-template-columns: repeat(4, 160px); max-width: none; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; margin-top: -50px; } .phones .ph { scroll-snap-align: start; } }
 
 .concept-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; padding: 40px 0 36px; border-top: 2px solid var(--ink); margin-bottom: 64px; }
 .concept-head h2 { font-size: clamp(32px, 3.6vw, 48px); letter-spacing: -.03em; line-height: 1; font-stretch: 85%; font-variation-settings: "wdth" 85; }
