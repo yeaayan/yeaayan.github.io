@@ -96,7 +96,7 @@
   let gameFile;
   function loadGame() {
     return gameFile || (gameFile = new Promise((ok, fail) => {
-      const sc = document.createElement('script'); sc.src = 'js/game.js';
+      const sc = document.createElement('script'); sc.src = 'js/game.js?v=2d6d7d95';
       sc.onload = ok; sc.onerror = () => { gameFile = null; fail(); };
       document.head.appendChild(sc);
     }));

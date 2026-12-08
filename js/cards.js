@@ -5,7 +5,7 @@
     { id: 'uniqou', name: 'Uniqou', kind: 'Live product', place: 'uniqou.in', year: '2026',
       art: 'img/uniqou.webp',
       c: { frame: '#0E1424', bg: '#151C30', ink: '#F2F5FF', muted: '#97A3C2', accent: '#4D9BFF', line: 'rgba(255,255,255,.12)' },
-      line: 'Students across Indian colleges find teammates for projects, hackathons and startups.',
+      line: 'Students across Indian colleges find teammates for projects and hackathons.',
       stats: [['Students', '200+'], ['Built', 'Solo, idea to launch'], ['Status', 'Live']] },
     { id: 'poseclick', name: 'PoseClick', kind: 'Android app', place: 'Google Play', year: '2026',
       art: 'img/poseclick.webp', artFit: 'center',
