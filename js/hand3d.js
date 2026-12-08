@@ -119,9 +119,12 @@ async function start() {
     view.h = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     view.w = view.h * camera.aspect;
     const wide = W >= 900;
-    const scale = wide ? Math.min(0.86, view.h / 9) : Math.min((view.w * 0.5) / CW, (view.h * 0.5) / CH);
+    // on very tall/large monitors the cards would keep growing while the headline stays the same size,
+    // so hold them at the size they have on a 980px-tall screen
+    const k = wide ? Math.min(1, 980 / H) : 1;
+    const scale = wide ? Math.min(0.86, view.h / 9) * k : Math.min((view.w * 0.5) / CW, (view.h * 0.5) / CH);
     const spread = wide ? 0.078 : 0.11;
-    const R = wide ? Math.min(7, Math.max(5, view.w * 0.45)) : 7.2 * scale;
+    const R = wide ? Math.min(7, Math.max(5, view.w * 0.45)) * k : 7.2 * scale;
     L = {
       wide, scale, spread, R,
       gapL: 0.02,

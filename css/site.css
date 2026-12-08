@@ -642,11 +642,6 @@ section { scroll-margin-top: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .g-btn.nope { animation: none; } }
 
-/* small blocks loader where the card hand will appear, only while it is still loading */
-.stage-load { position: absolute; left: calc(50% + 17vw); top: 48%; transform: translate(-50%, -50%) scale(1.4); pointer-events: none; animation-delay: 1.2s; }
-.stage-load i { background: #BFD0FF; }
-.stage.ready .stage-load { display: none; }
-@media (max-width: 899px) { .stage-load { left: 50%; top: 50%; } }
 /* Play button while the game file is on its way */
 [data-play].is-loading { opacity: .6; cursor: progress; }
 

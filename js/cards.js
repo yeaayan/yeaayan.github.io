@@ -3,37 +3,37 @@
 (function () {
   const CARDS = [
     { id: 'uniqou', name: 'Uniqou', kind: 'Live product', place: 'uniqou.in', year: '2026',
-      art: 'img/card-uniqou.webp',
+      art: 'img/uniqou.webp',
       c: { frame: '#0E1424', bg: '#151C30', ink: '#F2F5FF', muted: '#97A3C2', accent: '#4D9BFF', line: 'rgba(255,255,255,.12)' },
       line: 'Students across Indian colleges find teammates for projects, hackathons and startups.',
       stats: [['Students', '200+'], ['Built', 'Solo, idea to launch'], ['Status', 'Live']] },
     { id: 'poseclick', name: 'PoseClick', kind: 'Android app', place: 'Google Play', year: '2026',
-      art: 'img/card-poseclick.webp', artFit: 'center',
+      art: 'img/poseclick.webp', artFit: 'center',
       c: { frame: '#0F0F0F', bg: '#1A1918', ink: '#EFE3D2', muted: '#A69886', accent: '#F2A7B8', line: 'rgba(239,227,210,.14)' },
       line: 'Pick a pose, see it over your camera, line up and shoot.',
       stats: [['Poses', '133, solo to friends'], ['Platform', 'Android'], ['Status', 'Launching on Play']] },
     { id: 'mehrsar', name: 'Mehrsar Palace', kind: 'Concept site', place: 'Udaipur', year: '2026',
-      art: 'img/card-mehrsar-palace.webp',
+      art: 'img/mehrsar-palace.webp',
       c: { frame: '#2B1D13', bg: '#F4ECDF', ink: '#2B1D13', muted: '#7A6654', accent: '#9A7434', line: 'rgba(43,29,19,.14)' },
       line: 'A lake palace hotel with rooms, dining, spa and a full booking engine.',
       stats: [['Pages', '4'], ['Booking', 'Rates, GST, add-ons'], ['Extra', '3D palace model']] },
     { id: 'shanti', name: 'Shanti Niwas', kind: 'Concept site', place: 'Kolkata', year: '2026',
-      art: 'img/card-shanti-niwas.webp',
+      art: 'img/shanti-niwas.webp',
       c: { frame: '#1D3557', bg: '#F3F6FA', ink: '#1D3557', muted: '#5A6A82', accent: '#C8484E', line: 'rgba(29,53,87,.14)' },
       line: 'A nursing home site for doctors, tests, home visits and long-stay care.',
       stats: [['Pages', '5'], ['Booking', 'Doctors, tests, visits'], ['Doctors', '9 with OPD times']] },
     { id: 'lanterns', name: 'Little Lanterns', kind: 'Concept site', place: 'Siliguri', year: '2026',
-      art: 'img/card-little-lanterns.webp',
+      art: 'img/little-lanterns.webp',
       c: { frame: '#EE7A2E', bg: '#FFF6EA', ink: '#2A2340', muted: '#756F87', accent: '#E0621A', line: 'rgba(42,35,64,.13)' },
       line: 'A playful kindergarten site that answers what parents ask first.',
       stats: [['Pages', '1'], ['Sections', 'Classes, admissions, FAQ'], ['Style', 'Hand-drawn stickers']] },
     { id: 'maplewood', name: 'Maplewood', kind: 'Concept site', place: 'Siliguri', year: '2026',
-      art: 'img/card-maplewood.webp',
+      art: 'img/maplewood.webp',
       c: { frame: '#1F3D2B', bg: '#FBF9F2', ink: '#1F3D2B', muted: '#66705F', accent: '#B8870F', line: 'rgba(31,61,43,.14)' },
       line: 'A calm Montessori school site with notices, programmes and admissions.',
       stats: [['Pages', '1'], ['Sections', 'Programmes, notices'], ['Style', 'Notebook paper']] },
     { id: 'puddle', name: 'Puddle Jumpers', kind: 'Concept site', place: 'Kolkata', year: '2026',
-      art: 'img/card-puddle-jumpers.webp',
+      art: 'img/puddle-jumpers.webp',
       c: { frame: '#1E2A5A', bg: '#E8F5FD', ink: '#1E2A5A', muted: '#556090', accent: '#2C6FB7', line: 'rgba(30,42,90,.14)' },
       line: 'A bright preschool site with a form to book a school visit.',
       stats: [['Pages', '1'], ['Booking', 'School visit form'], ['Style', 'Illustrated town']] },
@@ -66,6 +66,7 @@
     await Promise.all(CARDS.filter((c) => c.art).map(async (c) => { imgs[c.id] = await load(c.art); }).concat(load('img/ayan-logo@2x.webp').then((i) => { imgs.__me = i; })));
   })();
 
+  const K = innerWidth >= 900 ? Math.min(1.5, Math.max(1, (devicePixelRatio || 1) * 1.1)) : 1;
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 
   function wrap(ctx, text, maxW) {
@@ -79,8 +80,9 @@
   }
 
   function drawCard(card, i, n) {
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d'); const c = card.c;
+    // draw sharper on large and high-resolution screens (the chosen card is shown big there)
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * K); cv.height = Math.round(H * K);
+    const ctx = cv.getContext('2d'); ctx.scale(K, K); const c = card.c;
     rr(ctx, 0, 0, W, H, 40); ctx.fillStyle = c.frame; ctx.fill();
     rr(ctx, 20, 20, W - 40, H - 40, 26); ctx.fillStyle = c.bg; ctx.fill();
 
