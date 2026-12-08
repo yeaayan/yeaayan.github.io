@@ -182,7 +182,7 @@ async function start() {
     else c.cur.ry = 0;
   });
   const dealDone = reduce ? 0 : t0 + n * 95 + 200 + n * 70 + 450;
-  setTimeout(() => { if (selected < 0) select(0); }, Math.max(0, dealDone - performance.now()));
+  setTimeout(() => { if (selected < 0) select(0, true); }, Math.max(0, dealDone - performance.now()));
 
   // ---------- picking ----------
   const ray = new THREE.Raycaster();
@@ -198,8 +198,10 @@ async function start() {
     return hit ? hit.object.userData.index : -1;
   }
 
-  function select(i) {
+  function select(i, silent) {
+    const prev = selected;
     selected = ((i % n) + n) % n;
+    if (!silent && selected !== prev) window.sfx?.flick();
     setTargets(); wake();
     const d = cards[selected].data;
     if (!caption) return;
@@ -213,8 +215,14 @@ async function start() {
   }
   function go(i) {
     const d = cards[i].data;
-    location.href = d.id === 'yours' ? 'contact.html' : 'work.html#work-' + d.id;
+    window.sfx?.open();
+    // a short pause so the chime is heard before the next page loads
+    setTimeout(() => { location.href = d.id === 'yours' ? 'contact.html' : 'work.html#work-' + d.id; }, window.sfx?.on ? 160 : 0);
   }
+  caption?.querySelector('[data-cap-go]')?.addEventListener('click', (e) => {
+    if (selected < 0) return;
+    e.preventDefault(); go(selected);
+  });
 
   // pointer: a tap picks, a horizontal drag flips through
   let down = null, dragged = false, lastMove = 0;

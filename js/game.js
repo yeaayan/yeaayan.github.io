@@ -83,7 +83,7 @@
 
   function press() {
     holding = true;
-    if (state === 'ready' || state === 'over') { reset(); state = 'run'; show(''); jump(); return; }
+    if (state === 'ready' || state === 'over') { reset(); state = 'run'; show(''); window.sfx?.start(); jump(); return; }
     if (state === 'paused') { state = 'run'; show(''); return; }
     jump();
   }
@@ -91,6 +91,7 @@
     if (car.jumps <= 0) return;
     const second = !car.on;
     car.vy = second ? -3.2 : -3.7; car.on = false; car.jumps--;
+    window.sfx?.jump(second);
     puff(car.x + 4, car.y + car.h, second ? '#BFD0FF' : '#3A4A80', second ? 6 : 4);
   }
   function puff(x, y, col, n) {
@@ -149,21 +150,21 @@
     }
     for (const c of coins) {
       if (Math.abs(c.x - (car.x + car.w / 2)) < 12 && Math.abs(c.y - (car.y + car.h / 2)) < 12) {
-        c.got = true; coinPts += 10;
+        c.got = true; coinPts += 10; window.sfx?.coin();
         pops.push({ x: c.x - 6, y: c.y - 8, life: 34, txt: '+10' });
         for (let i = 0; i < 6; i++) parts.push({ x: c.x, y: c.y, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.7) * 1.6, life: 16, c: '#FFE38A' });
       }
     }
     score = Math.floor(dist / 10) + coinPts;
     const lv = 1 + Math.floor(score / 300);
-    if (lv > level) { level = lv; speed = Math.min(6.4, speed + 0.25); banner = { txt: 'Level ' + level, life: 90 }; }
+    if (lv > level) { level = lv; speed = Math.min(6.4, speed + 0.25); banner = { txt: 'Level ' + level, life: 90 }; window.sfx?.level(); }
     hudText();
   }
 
   function crash() {
     state = 'over';
     score = Math.floor(dist / 10) + coinPts;
-    shake = 14;
+    shake = 14; window.sfx?.crash();
     for (let i = 0; i < 14; i++) parts.push({ x: car.x + car.w, y: car.y + 6, vx: (Math.random() - 0.3) * 2.4, vy: -Math.random() * 2, life: 30, c: i % 2 ? '#FF8A3D' : '#FFE38A' });
     if (score > best) { best = score; newBest = true; try { localStorage.setItem('nightdrive-best', best); } catch (e) { /* storage blocked */ } }
     hudText();
